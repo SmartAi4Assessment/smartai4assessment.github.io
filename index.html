@@ -6,6 +6,8 @@
 <title>SMART-AI4Assessment</title>
 <meta name="claude:search" content="Multilingual website for an Erasmus+ KA210 school partnership on AI-supported assessment. Visitors read about the project, its partners in four countries, activities, news, results and teacher toolbox, and switch between English, Turkish, Spanish, Polish and Macedonian. EU blue and yellow design with an illustrated assessment sheet turning into a learning curve.">
 <meta name="description" content="From Assessment to Learning: AI-Powered Assessment-Evaluation Transformation in School Education — Erasmus+ KA210-SCH-000452889">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:image" content="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap&subset=latin-ext,cyrillic" rel="stylesheet">
@@ -35,7 +37,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .top{position:sticky;top:0;z-index:20;background:var(--eu);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.12)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px Manrope,sans-serif;white-space:nowrap}
-.brand svg{width:34px;height:34px;flex:none}
+.brand img{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;object-fit:contain}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 .nav a:hover{background:rgba(255,255,255,.12)}
@@ -46,7 +48,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="SMART-AI4Assessment">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"/><path d="M8 23l5-6 4 3 8-10" fill="none" stroke="#003399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="3.2" fill="#ffcc00"/></svg>
+      <img src="images/logo.png" alt="" width="40" height="40">
       <span>SMART-AI4Assessment</span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -150,6 +152,8 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .ol{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
 .ol li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;background:var(--alt);border-radius:12px}
 .ol li::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--eu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23ffcc00' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.logo{margin:0 0 28px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 1px 2px rgba(0,30,90,.08),0 10px 30px -14px rgba(0,30,90,.25);max-width:320px}
+.logo img{width:100%;height:auto;display:block}
 .tg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
 .tg li{padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:500;font-size:15px}
 @media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -164,6 +168,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
       <ul class="tg" id="tg"></ul>
     </div>
     <div>
+      <figure class="logo"><img src="images/logo.png" alt="SMART-AI4Assessment logo" width="600" height="600"></figure>
       <h3 data-i="obj_h">Objectives</h3>
       <ul class="ol" id="obj"></ul>
     </div>
@@ -177,7 +182,8 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .cc{font:800 40px/1 Manrope,sans-serif;color:var(--eu)}:root[data-theme=dark] .cc{color:#8fb0ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cc{color:#8fb0ff}}
 .pc .nm{font:700 18px/1.3 Manrope,sans-serif;margin-top:8px}.pc .nm.tba{color:var(--mut);font-weight:600;font-style:italic}
-.pc .loc{color:var(--mut);font-size:15px}
+.pc .loc{color:var(--mut);font-size:15px}.pc .adr{color:var(--mut);font-size:13px;line-height:1.45}
+.pc .nm{overflow-wrap:anywhere;hyphens:auto}
 .role{align-self:flex-start;margin-top:auto;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--alt)}
 .role.co{background:var(--yel);color:#0b1a44}
 .pc .sp{height:10px}
@@ -296,6 +302,8 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <style>
 .ft{background:var(--deep);color:#d6e0fb;padding-top:40px;padding-bottom:40px}
 .ft .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.eus{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.flogo{width:76px;height:76px;border-radius:12px;background:#fff;padding:4px;flex:none}
 .eu{display:flex;align-items:center;gap:14px;background:#fff;color:#003399;border-radius:10px;padding:10px 16px 10px 10px}
 .eu svg{width:72px;height:48px;flex:none}.eu b{font:700 15px/1.2 Arial,sans-serif;max-width:12ch}
 .ft p{margin:0;font-size:14px;line-height:1.55}.ft .cp{margin-top:10px;color:#9fb2df}
@@ -303,9 +311,12 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 </style>
 <footer class="band ft">
   <div class="wrap">
+    <div class="eus">
+    <img class="flogo" src="images/logo.png" alt="SMART-AI4Assessment logo" width="76" height="76">
     <div class="eu">
       <svg viewBox="0 0 300 200" role="img" aria-label="EU emblem"><rect width="300" height="200" fill="#003399"/><g id="stars"></g></svg>
       <b>Co-funded by the European Union</b>
+    </div>
     </div>
     <div>
       <p data-i="disc">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Turkish National Agency. Neither the European Union nor the granting authority can be held responsible for them.</p>
@@ -324,10 +335,13 @@ const CONFIG = {
   phone: "",                       // örn. "+90 472 000 00 00"
   address: "Ağrı, Türkiye",
   partners: [
-    { name: "Akşemsettin Ortaokulu", city: "Ağrı",     c: "tr", coord: true },
-    { name: "EuroCooperalia",        city: "Zaragoza", c: "es" },
-    { name: "",                      city: "",         c: "pl" },   // Polonya ortağının adı ve şehri
-    { name: "",                      city: "",         c: "mk" }    // Kuzey Makedonya ortağının adı ve şehri
+    { name: "Akşemsettin Ortaokulu", city: "Ağrı", c: "tr", coord: true, addr: "" },
+    { name: "Asociación Europea de Cooperación e Inclusión (EuroCooperalia)", city: "Zaragoza", c: "es",
+      addr: "Cinco de Marzo, 14, 1.º C, 50004 Zaragoza" },
+    { name: "Terapeutyczna Szkoła Podstawowa Specjalna SENSE w Szczecinie", city: "Szczecin", c: "pl",
+      addr: "Judyma 26, 71-466 Szczecin" },
+    { name: "OOU Dane Krapcev", city: "Skopje", c: "mk",
+      addr: "Madzari 9, 1000 Skopje" }
   ],
   // Dosyaları "files" klasörüne koyup yolunu yazın; boşsa "Yakında / Hazırlanıyor" görünür
   files: { guide: "", pres: "", rep: "" },
@@ -494,6 +508,7 @@ function render(){
       <div class="cc">${esc(p.c.toUpperCase())}</div>
       <div class="nm${p.name ? "" : " tba"}">${esc(p.name || t("tba_n"))}</div>
       <div class="loc">${esc([p.city, CN[p.c][L]].filter(Boolean).join(", "))}</div>
+      ${p.addr ? `<div class="adr">${esc(p.addr)}</div>` : ""}
       <div class="sp"></div>
       <span class="role${p.coord ? " co" : ""}">${esc(p.coord ? t("r_co") : t("r_pa"))}</span>
     </article>`).join("");
