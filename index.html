@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMART-AI4Assessment</title>
+<meta name="claude:search" content="Multilingual website for an Erasmus+ KA210 school partnership on AI-supported assessment. Visitors read about the project, its partners in four countries, activities, news, results and teacher toolbox, and switch between English, Turkish, Spanish, Polish and Macedonian. EU blue and yellow design with an illustrated assessment sheet turning into a learning curve.">
+<meta name="description" content="From Assessment to Learning: AI-Powered Assessment-Evaluation Transformation in School Education — Erasmus+ KA210-SCH-000452889">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap&subset=latin-ext,cyrillic" rel="stylesheet">
+<style>
+/* VOICE: warm, clear, official-but-friendly school project site.
+   IDEA: an exam sheet that turns into a learning curve — assessment becoming learning.
+   PICTURE: tilted assessment sheet with rubric grid, a dotted rising path and AI nodes ending in an EU star.
+   COLOUR and TYPE: Erasmus+ EU blue dominant, white support, EU yellow accent; Manrope titles, Inter body.
+   LAYOUT: blue hero band full width, then white bands, timeline with hanging dates, blue footer with EU block. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1430);--alt:light-dark(#f1f4fb,#111b3d);--ink:light-dark(#121a33,#e9edf8);--mut:light-dark(#4a5677,#aab4d1);--line:light-dark(#dbe1ef,#24305a);--eu:#003399;--deep:#00256e;--yel:#ffcc00;--card:light-dark(#ffffff,#152049)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}h3{font-size:19px;font-weight:700}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:62ch;margin:12px 0 0}
+a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--eu);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px Manrope,sans-serif;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.lng{display:flex;align-items:center;gap:6px}
+.lng select{font:600 15px Inter,sans-serif;background:#fff;color:var(--deep);border:0;border-radius:8px;padding:0 10px;min-height:40px}
+@media(max-width:1020px){.top .wrap{flex-wrap:wrap;gap:6px 12px}.nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}.nav a{flex:none;padding:8px 10px}.lng{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="SMART-AI4Assessment">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"/><path d="M8 23l5-6 4 3 8-10" fill="none" stroke="#003399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="3.2" fill="#ffcc00"/></svg>
+      <span>SMART-AI4Assessment</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" data-i="n_about">Project</a>
+      <a href="#partners" data-i="n_partners">Partners</a>
+      <a href="#activities" data-i="n_act">Activities</a>
+      <a href="#news" data-i="n_news">News</a>
+      <a href="#results" data-i="n_res">Results</a>
+      <a href="#gallery" data-i="n_gal">Gallery</a>
+      <a href="#contact" data-i="n_contact">Contact</a>
+    </nav>
+    <label class="lng"><span class="sr" data-i="lang" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</span>
+      <select id="lang" aria-label="Language">
+        <option value="en">EN · English</option>
+        <option value="tr">TR · Türkçe</option>
+        <option value="es">ES · Español</option>
+        <option value="pl">PL · Polski</option>
+        <option value="mk">MK · Македонски</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--eu);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:end}
+.kick{font-size:14px;font-weight:600;color:var(--yel);margin:0 0 14px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800;letter-spacing:-.01em}
+.sub{font:600 clamp(18px,1.9vw,22px)/1.35 Manrope,sans-serif;margin:14px 0 0;color:#dfe7ff}
+.hero .lead{color:#c9d5f7}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.b1{background:var(--yel);color:#0b1a44}.b2{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn:hover{filter:brightness(1.06)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);margin:clamp(28px,4vw,48px) 0 0;border-top:1px solid rgba(255,255,255,.18)}
+.facts div{background:var(--eu);padding:16px 16px 22px 0}
+.facts dt{font-size:13px;color:#b9c7f0}.facts dd{margin:4px 0 0;font:700 16px/1.3 Manrope,sans-serif;overflow-wrap:anywhere}
+.art{align-self:stretch;display:flex;align-items:flex-end;min-height:340px}
+.art svg{width:100%;height:auto;max-height:470px;display:block}
+.float{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{min-height:0;order:-1;max-width:460px;margin:0 auto}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kick" data-i="kick">Erasmus+ KA210-SCH · Small-scale partnership in school education</p>
+      <h1 data-i="title">From Assessment to Learning</h1>
+      <p class="sub" data-i="sub">AI-Powered Assessment-Evaluation Transformation in School Education</p>
+      <p class="lead" data-i="lead">Four schools and organisations from Türkiye, Spain, Poland and North Macedonia work together to help teachers use artificial intelligence for fairer, faster and more meaningful assessment.</p>
+      <div class="btns"><a class="btn b1" href="#about" data-i="b_about">Discover the project</a><a class="btn b2" href="#results" data-i="b_res">See our results</a></div>
+      <dl class="facts">
+        <div><dt data-i="f_prog">Programme</dt><dd>Erasmus+ KA210-SCH</dd></div>
+        <div><dt data-i="f_num">Project number</dt><dd>KA210-SCH-000452889</dd></div>
+        <div><dt data-i="f_coord">Coordinator</dt><dd>Akşemsettin Ortaokulu, Ağrı</dd></div>
+        <div><dt data-i="f_cty">Partner countries</dt><dd>TR · ES · PL · MK</dd></div>
+      </dl>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 440">
+        <defs>
+          <symbol id="st" viewBox="-1 -1 2 2"><polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.382 -.588,.809 -.363,.118 -.951,-.309 -.2245,-.309" fill="#ffcc00"/></symbol>
+          <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f56c9"/><stop offset="1" stop-color="#003399"/></linearGradient>
+          <linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6ecfa"/></linearGradient>
+        </defs>
+        <circle cx="300" cy="230" r="200" fill="url(#gl)"/>
+        <ellipse cx="200" cy="432" rx="170" ry="14" fill="#001f5c" opacity=".55"/>
+        <g class="float">
+          <g transform="rotate(-6 200 260)">
+            <rect x="78" y="112" width="250" height="318" rx="12" fill="#001f5c" opacity=".45" transform="translate(12 12)"/>
+            <rect x="78" y="112" width="250" height="318" rx="12" fill="url(#pp)"/>
+            <rect x="78" y="112" width="250" height="8" rx="4" fill="#fff"/>
+            <rect x="102" y="138" width="120" height="12" rx="6" fill="#003399"/>
+            <rect x="102" y="158" width="70" height="8" rx="4" fill="#9fb2df"/>
+            <g fill="none" stroke-linecap="round">
+              <g stroke="#c5d1ee" stroke-width="7">
+                <path d="M136 196h150M136 230h120M136 264h140M136 298h100"/>
+              </g>
+              <g stroke="#003399" stroke-width="2.5"><rect x="104" y="186" width="20" height="20" rx="4"/><rect x="104" y="220" width="20" height="20" rx="4"/><rect x="104" y="254" width="20" height="20" rx="4"/><rect x="104" y="288" width="20" height="20" rx="4"/></g>
+              <g stroke="#e6a800" stroke-width="3.5" stroke-linejoin="round"><path d="M108 196l5 5 9-11M108 230l5 5 9-11M108 264l5 5 9-11"/></g>
+            </g>
+            <g>
+              <rect x="102" y="330" width="202" height="76" rx="8" fill="#fff" stroke="#c5d1ee" stroke-width="2"/>
+              <path d="M169 330v76M236 330v76M102 355h202M102 380h202" stroke="#c5d1ee" stroke-width="2"/>
+              <rect x="108" y="336" width="55" height="13" rx="3" fill="#ffcc00"/><rect x="175" y="361" width="55" height="13" rx="3" fill="#ffcc00"/><rect x="242" y="386" width="55" height="13" rx="3" fill="#ffcc00"/>
+            </g>
+          </g>
+          <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"><path d="M300 330C360 320 370 250 400 210S450 120 468 92"/></g>
+          <g stroke="#8fd0ff" stroke-width="2" opacity=".9"><path d="M392 222L440 196M392 222L428 262M440 196L428 262M440 196L478 220M428 262L478 220"/></g>
+          <g fill="#0b1a44" stroke="#8fd0ff" stroke-width="3"><circle cx="440" cy="196" r="7"/><circle cx="428" cy="262" r="7"/><circle cx="478" cy="220" r="7"/></g>
+          <g fill="#fff"><circle cx="300" cy="330" r="7"/><circle cx="356" cy="300" r="7"/><circle cx="392" cy="222" r="9"/><circle cx="432" cy="150" r="7"/></g>
+          <use href="#st" x="440" y="58" width="56" height="56"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px)}
+.about p{font-size:17px;max-width:64ch}
+.ol{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.ol li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;background:var(--alt);border-radius:12px}
+.ol li::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--eu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23ffcc00' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.tg li{padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:500;font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2 data-i="ab_h">Turning assessment into a tool for learning</h2>
+      <p data-i="ab_p1"></p>
+      <p data-i="ab_p2"></p>
+      <h3 style="margin-top:28px" data-i="tg_h">Who it is for</h3>
+      <ul class="tg" id="tg"></ul>
+    </div>
+    <div>
+      <h3 data-i="obj_h">Objectives</h3>
+      <ul class="ol" id="obj"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--alt)}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.pc{background:var(--card);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(0,30,90,.08),0 8px 24px -12px rgba(0,30,90,.18)}
+.cc{font:800 40px/1 Manrope,sans-serif;color:var(--eu)}:root[data-theme=dark] .cc{color:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cc{color:#8fb0ff}}
+.pc .nm{font:700 18px/1.3 Manrope,sans-serif;margin-top:8px}.pc .nm.tba{color:var(--mut);font-weight:600;font-style:italic}
+.pc .loc{color:var(--mut);font-size:15px}
+.role{align-self:flex-start;margin-top:auto;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--alt)}
+.role.co{background:var(--yel);color:#0b1a44}
+.pc .sp{height:10px}
+@media(max-width:960px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="partners">
+  <div class="wrap">
+    <h2 data-i="pa_h">Partnership</h2>
+    <p class="lead" data-i="pa_p">Four organisations, four countries, one shared goal.</p>
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.tl .dt{font:800 19px/1.3 Manrope,sans-serif;color:var(--eu)}
+:root[data-theme=dark] .tl .dt{color:#8fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl .dt{color:#8fb0ff}}
+.tl .dt.tba{color:var(--mut);font-weight:600;font-size:16px}
+.tl p{margin:6px 0 0;color:var(--mut);max-width:64ch}
+.st{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--alt)}
+.st.ok{background:#d9f2e3;color:#0d5a2c}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" id="activities">
+  <div class="wrap">
+    <h2 data-i="ac_h">Activities and mobilities</h2>
+    <p class="lead" data-i="ac_p">Our journey from planning to sharing results.</p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<style>
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:28px}
+.nw{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,30,90,.08),0 8px 24px -12px rgba(0,30,90,.18)}
+.nw .ph{aspect-ratio:16/8;background:var(--eu);display:block;object-fit:cover;width:100%}
+.nw .bd{padding:20px 22px 24px}.nw time{font-size:14px;color:var(--mut);font-weight:600}
+.nw h3{margin:6px 0 8px}.nw p{margin:0;color:var(--mut)}
+</style>
+<section class="band alt" id="news">
+  <div class="wrap">
+    <h2 data-i="nw_h">News</h2>
+    <div class="ng" id="ng"></div>
+  </div>
+</section>
+
+<style>
+.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.rc{border:1.5px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.rc svg{width:44px;height:44px}
+.rc p{margin:0;color:var(--mut)}
+.rc .act{margin-top:auto;padding-top:10px}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--eu);color:#fff;text-decoration:none;font-weight:600}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--alt);font-size:14px;font-weight:600;color:var(--mut)}
+.tb{margin-top:clamp(36px,5vw,60px);background:var(--eu);color:#fff;border-radius:20px;padding:clamp(22px,3.5vw,40px)}
+.tb h3{font-size:24px}
+.tg2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:20px}
+.tg2 h4{margin:10px 0 6px;font:700 17px/1.3 Manrope,sans-serif;color:var(--yel)}
+.tg2 p{margin:0;color:#d3ddf8;font-size:15px}
+.tg2 span{font:800 15px Manrope,sans-serif;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14)}
+@media(max-width:960px){.rg{grid-template-columns:minmax(0,1fr)}.tg2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tg2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="results">
+  <div class="wrap">
+    <h2 data-i="rs_h">Results and resources</h2>
+    <div class="rg" id="rg"></div>
+    <div class="tb">
+      <h3 data-i="tb_h">Teacher toolbox</h3>
+      <div class="tg2" id="tb"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:8px}
+.gl figure{flex:0 0 min(82%,380px);margin:0;scroll-snap-align:start}
+.gl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.gl figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.gnav{display:flex;gap:8px;margin-top:12px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.empty{margin-top:24px;border:2px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center;color:var(--mut)}
+.empty svg{width:64px;height:64px;display:block;margin:0 auto 10px}
+</style>
+<section class="band alt" id="gallery">
+  <div class="wrap">
+    <h2 data-i="ga_h">Gallery</h2>
+    <div id="gal"></div>
+  </div>
+</section>
+
+<style>
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.ct dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:20px 0 0}
+.ct dt{color:var(--mut)}.ct dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.lk{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.lk a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600;min-height:44px}
+.lk a:hover{border-color:var(--eu)}.lk a::after{content:"↗";color:var(--eu)}
+@media(max-width:760px){.ct .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ct" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-i="co_h">Contact</h2>
+      <p class="lead" data-i="co_p">For questions about the project, please contact the coordinating school.</p>
+      <dl id="cdl"></dl>
+    </div>
+    <div>
+      <h3 data-i="lk_h">Useful links</h3>
+      <ul class="lk" id="lk"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.ft{background:var(--deep);color:#d6e0fb;padding-top:40px;padding-bottom:40px}
+.ft .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.eu{display:flex;align-items:center;gap:14px;background:#fff;color:#003399;border-radius:10px;padding:10px 16px 10px 10px}
+.eu svg{width:72px;height:48px;flex:none}.eu b{font:700 15px/1.2 Arial,sans-serif;max-width:12ch}
+.ft p{margin:0;font-size:14px;line-height:1.55}.ft .cp{margin-top:10px;color:#9fb2df}
+@media(max-width:700px){.ft .wrap{grid-template-columns:minmax(0,1fr)}.eu{justify-self:start}}
+</style>
+<footer class="band ft">
+  <div class="wrap">
+    <div class="eu">
+      <svg viewBox="0 0 300 200" role="img" aria-label="EU emblem"><rect width="300" height="200" fill="#003399"/><g id="stars"></g></svg>
+      <b>Co-funded by the European Union</b>
+    </div>
+    <div>
+      <p data-i="disc">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Turkish National Agency. Neither the European Union nor the granting authority can be held responsible for them.</p>
+      <p class="cp" data-i="foot">© 2026 SMART-AI4Assessment project partnership.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ================================================================
+   AYARLAR — Siteyi güncellemek için çoğunlukla yalnızca burayı düzenleyin.
+   ================================================================ */
+const CONFIG = {
+  email: "",                       // örn. "123456@meb.k12.tr" — boş kalırsa gösterilmez
+  phone: "",                       // örn. "+90 472 000 00 00"
+  address: "Ağrı, Türkiye",
+  partners: [
+    { name: "Akşemsettin Ortaokulu", city: "Ağrı",     c: "tr", coord: true },
+    { name: "EuroCooperalia",        city: "Zaragoza", c: "es" },
+    { name: "",                      city: "",         c: "pl" },   // Polonya ortağının adı ve şehri
+    { name: "",                      city: "",         c: "mk" }    // Kuzey Makedonya ortağının adı ve şehri
+  ],
+  // Dosyaları "files" klasörüne koyup yolunu yazın; boşsa "Yakında / Hazırlanıyor" görünür
+  files: { guide: "", pres: "", rep: "" },
+  // Faaliyet tarihleri: boş bırakılırsa "Tarihler daha sonra duyurulacak" yazar
+  activities: [
+    { done: true,  date: { en:"30 Nov – 4 Dec 2026", tr:"30 Kasım – 4 Aralık 2026", es:"30 nov – 4 dic 2026", pl:"30 lis – 4 gru 2026", mk:"30 ноем. – 4 дек. 2026" } },
+    { done: false, date: null },
+    { done: false, date: null },
+    { done: false, date: null }
+  ],
+  // Haber fotoğrafları (isteğe bağlı): news ile aynı sırada, örn. "images/zaragoza.jpg"
+  newsImages: ["", ""],
+  // Galeri: "images" klasörüne fotoğraf koyup buraya ekleyin
+  gallery: [
+    // { src: "images/zaragoza-1.jpg", caption: "Zaragoza, 2026" },
+  ]
+};
+
+const CN = {
+  tr:{en:"Türkiye",tr:"Türkiye",es:"Turquía",pl:"Turcja",mk:"Турција"},
+  es:{en:"Spain",tr:"İspanya",es:"España",pl:"Hiszpania",mk:"Шпанија"},
+  pl:{en:"Poland",tr:"Polonya",es:"Polonia",pl:"Polska",mk:"Полска"},
+  mk:{en:"North Macedonia",tr:"Kuzey Makedonya",es:"Macedonia del Norte",pl:"Macedonia Północna",mk:"Северна Македонија"}
+};
+
+const LINKS = [
+  ["https://erasmus-plus.ec.europa.eu/", "l1"],
+  ["https://www.ua.gov.tr/", "l2"],
+  ["https://erasmus-plus.ec.europa.eu/projects", "l3"],
+  ["https://school-education.ec.europa.eu/", "l4"]
+];
+
+const T = {
+en:{n_about:"Project",n_partners:"Partners",n_act:"Activities",n_news:"News",n_res:"Results",n_gal:"Gallery",n_contact:"Contact",lang:"Language",
+kick:"Erasmus+ KA210-SCH · Small-scale partnership in school education",title:"From Assessment to Learning",sub:"AI-Powered Assessment-Evaluation Transformation in School Education",
+lead:"Four schools and organisations from Türkiye, Spain, Poland and North Macedonia work together to help teachers use artificial intelligence for fairer, faster and more meaningful assessment.",
+b_about:"Discover the project",b_res:"See our results",f_prog:"Programme",f_num:"Project number",f_coord:"Coordinator",f_cty:"Partner countries",
+ab_h:"Turning assessment into a tool for learning",
+ab_p1:"Assessment should not only measure what students know — it should help them learn better. SMART-AI4Assessment brings teachers together to explore how artificial intelligence can support the design of assessments, give students timely feedback and help teachers understand learning data.",
+ab_p2:"Through workshops, classroom observation and shared practice, partner teachers test AI-supported tools in their own classrooms and turn what they learn into an open guide for colleagues across Europe.",
+obj_h:"Objectives",obj:["Strengthen teachers' skills in using AI tools for assessment and evaluation.","Move from exam-centred measurement to formative assessment that guides learning.","Give students faster, clearer and more personalised feedback.","Promote safe, ethical and transparent use of AI in schools.","Share good practice between schools in four countries."],
+tg_h:"Who it is for",tg:["Teachers and school leaders","Students in partner schools","Families and the wider education community"],
+pa_h:"Partnership",pa_p:"Four organisations, four countries, one shared goal.",r_co:"Coordinator",r_pa:"Partner",tba_n:"Name to be announced",
+ac_h:"Activities and mobilities",ac_p:"Our journey from planning to sharing results.",s_done:"Completed",s_plan:"Planned",tba_d:"Dates to be announced",
+acts:[["Learning, teaching and training activity in Zaragoza","Partner teachers met in Zaragoza, hosted by EuroCooperalia, to share assessment practices and explore AI-supported tools in workshops."],["Mobility in Poland","Classroom observation and joint work on AI-supported assessment tasks."],["Mobility in North Macedonia","Testing feedback tools and collecting examples of good practice."],["Final meeting and dissemination in Ağrı","Presenting the teacher guide and project results to the local and European education community."]],
+nw_h:"News",news:[["December 2026","Partners meet in Zaragoza","Teachers from the partner schools came together in Zaragoza from 30 November to 4 December 2026 for the project's first mobility activity and partner workshop."],["November 2026","Teacher guide in preparation","Work has started on the AI-Supported Assessment and Evaluation Guide, a practical handbook for teachers."]],
+rs_h:"Results and resources",res:[["AI-Supported Assessment and Evaluation Guide","A practical English handbook for teachers on using AI in assessment."],["Project presentation","The presentation introduced at the Zaragoza partner meeting."],["Activity reports","Short reports and photos from each mobility."]],
+dl:"Download",soon:"Coming soon",prep:"In preparation",
+tb_h:"Teacher toolbox",tools:[["Draft rubrics with AI","Use an AI assistant to draft a rubric, then adapt the criteria to your class."],["Quick feedback quizzes","Short digital quizzes give students instant feedback and show you what to re-teach."],["Read the learning data","Look for patterns in results to plan the next lesson, not just to give grades."],["Check before you trust","Always review AI output for accuracy, fairness and student privacy."]],
+ga_h:"Gallery",ga_e:"Photos from our activities will be added here soon.",prev:"Previous",next:"Next",
+co_h:"Contact",co_p:"For questions about the project, please contact the coordinating school.",c_sch:"School",c_adr:"Address",c_mail:"E-mail",c_tel:"Phone",
+lk_h:"Useful links",l1:"Erasmus+ Programme",l2:"Turkish National Agency",l3:"Erasmus+ Project Results Platform",l4:"European School Education Platform",
+disc:"Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Turkish National Agency. Neither the European Union nor the granting authority can be held responsible for them.",
+foot:"© 2026 SMART-AI4Assessment project partnership."},
+
+tr:{n_about:"Proje",n_partners:"Ortaklar",n_act:"Faaliyetler",n_news:"Haberler",n_res:"Çıktılar",n_gal:"Galeri",n_contact:"İletişim",lang:"Dil",
+kick:"Erasmus+ KA210-SCH · Okul eğitiminde küçük ölçekli ortaklık",title:"Ölçmeden Öğrenmeye",sub:"Okul Eğitiminde Yapay Zekâ Destekli Ölçme-Değerlendirme Dönüşümü",
+lead:"Türkiye, İspanya, Polonya ve Kuzey Makedonya'dan dört kurum, öğretmenlerin yapay zekâyı daha adil, hızlı ve anlamlı bir ölçme-değerlendirme için kullanmasına destek olmak üzere birlikte çalışıyor.",
+b_about:"Projeyi keşfedin",b_res:"Çıktılarımızı görün",f_prog:"Program",f_num:"Proje numarası",f_coord:"Koordinatör",f_cty:"Ortak ülkeler",
+ab_h:"Ölçmeyi bir öğrenme aracına dönüştürmek",
+ab_p1:"Ölçme-değerlendirme yalnızca öğrencinin ne bildiğini ölçmekle kalmamalı, daha iyi öğrenmesine de yardım etmelidir. SMART-AI4Assessment, yapay zekânın ölçme araçlarını hazırlamada, öğrencilere zamanında geri bildirim vermede ve öğrenme verilerini anlamada öğretmenlere nasıl destek olabileceğini keşfetmek için öğretmenleri bir araya getiriyor.",
+ab_p2:"Çalıştaylar, sınıf gözlemleri ve iyi uygulama paylaşımları aracılığıyla ortak öğretmenler yapay zekâ destekli araçları kendi sınıflarında deniyor ve edindikleri deneyimi Avrupa'daki meslektaşları için açık erişimli bir rehbere dönüştürüyor.",
+obj_h:"Hedefler",obj:["Öğretmenlerin ölçme-değerlendirmede yapay zekâ araçlarını kullanma becerilerini güçlendirmek.","Sınav odaklı ölçmeden öğrenmeye yön veren biçimlendirici değerlendirmeye geçmek.","Öğrencilere daha hızlı, açık ve kişiselleştirilmiş geri bildirim sunmak.","Okullarda yapay zekânın güvenli, etik ve şeffaf kullanımını yaygınlaştırmak.","Dört ülkedeki okullar arasında iyi uygulamaları paylaşmak."],
+tg_h:"Kimler için",tg:["Öğretmenler ve okul yöneticileri","Ortak okullardaki öğrenciler","Aileler ve geniş eğitim topluluğu"],
+pa_h:"Ortaklık",pa_p:"Dört kurum, dört ülke, tek ortak hedef.",r_co:"Koordinatör",r_pa:"Ortak",tba_n:"Kurum adı yakında eklenecek",
+ac_h:"Faaliyetler ve hareketlilikler",ac_p:"Planlamadan sonuçların paylaşımına uzanan yolculuğumuz.",s_done:"Tamamlandı",s_plan:"Planlandı",tba_d:"Tarihler daha sonra duyurulacak",
+acts:[["Zaragoza'da öğrenme, öğretme ve eğitim faaliyeti","Ortak öğretmenler EuroCooperalia ev sahipliğinde Zaragoza'da bir araya gelerek ölçme-değerlendirme uygulamalarını paylaştı ve çalıştaylarda yapay zekâ destekli araçları inceledi."],["Polonya hareketliliği","Sınıf gözlemleri ve yapay zekâ destekli ölçme görevleri üzerine ortak çalışma."],["Kuzey Makedonya hareketliliği","Geri bildirim araçlarının denenmesi ve iyi uygulama örneklerinin derlenmesi."],["Ağrı'da kapanış toplantısı ve yaygınlaştırma","Öğretmen rehberinin ve proje çıktılarının yerel ve Avrupa eğitim topluluğuna tanıtılması."]],
+nw_h:"Haberler",news:[["Aralık 2026","Ortaklar Zaragoza'da buluştu","Ortak okulların öğretmenleri, projenin ilk hareketlilik faaliyeti ve ortaklar çalıştayı için 30 Kasım – 4 Aralık 2026 tarihlerinde Zaragoza'da bir araya geldi."],["Kasım 2026","Öğretmen rehberi hazırlanıyor","Öğretmenler için uygulamalı bir el kitabı olan Yapay Zekâ Destekli Ölçme ve Değerlendirme Rehberi üzerinde çalışmalar başladı."]],
+rs_h:"Çıktılar ve kaynaklar",res:[["Yapay Zekâ Destekli Ölçme ve Değerlendirme Rehberi","Ölçme-değerlendirmede yapay zekâ kullanımına dair öğretmenler için İngilizce uygulamalı el kitabı."],["Proje sunumu","Zaragoza ortaklar toplantısında tanıtılan proje sunumu."],["Faaliyet raporları","Her hareketlilikten kısa raporlar ve fotoğraflar."]],
+dl:"İndir",soon:"Yakında",prep:"Hazırlanıyor",
+tb_h:"Öğretmen araç kutusu",tools:[["Yapay zekâ ile rubrik taslağı","Bir yapay zekâ asistanıyla rubrik taslağı oluşturun, ardından ölçütleri sınıfınıza uyarlayın."],["Hızlı geri bildirim testleri","Kısa dijital testler öğrencilere anında geri bildirim verir, size de neyi yeniden öğretmeniz gerektiğini gösterir."],["Öğrenme verisini okuyun","Sonuçlardaki örüntüleri yalnızca not vermek için değil, bir sonraki dersi planlamak için kullanın."],["Güvenmeden önce kontrol edin","Yapay zekâ çıktısını doğruluk, adalet ve öğrenci mahremiyeti açısından mutlaka gözden geçirin."]],
+ga_h:"Galeri",ga_e:"Faaliyetlerimizden fotoğraflar yakında burada olacak.",prev:"Önceki",next:"Sonraki",
+co_h:"İletişim",co_p:"Proje hakkındaki sorularınız için koordinatör okulla iletişime geçebilirsiniz.",c_sch:"Okul",c_adr:"Adres",c_mail:"E-posta",c_tel:"Telefon",
+lk_h:"Faydalı bağlantılar",l1:"Erasmus+ Programı",l2:"Türkiye Ulusal Ajansı",l3:"Erasmus+ Proje Sonuçları Platformu",l4:"Avrupa Okul Eğitimi Platformu",
+disc:"Avrupa Birliği tarafından finanse edilmektedir. Ancak ifade edilen görüş ve düşünceler yalnızca yazar(lar)a aittir ve Avrupa Birliği'nin veya Türkiye Ulusal Ajansı'nın görüşlerini yansıtmayabilir. Avrupa Birliği veya hibe veren makam bu görüşlerden sorumlu tutulamaz.",
+foot:"© 2026 SMART-AI4Assessment proje ortaklığı."},
+
+es:{n_about:"Proyecto",n_partners:"Socios",n_act:"Actividades",n_news:"Noticias",n_res:"Resultados",n_gal:"Galería",n_contact:"Contacto",lang:"Idioma",
+kick:"Erasmus+ KA210-SCH · Asociación a pequeña escala en educación escolar",title:"De la evaluación al aprendizaje",sub:"Transformación de la evaluación impulsada por la IA en la educación escolar",
+lead:"Cuatro centros y organizaciones de Turquía, España, Polonia y Macedonia del Norte trabajan juntos para ayudar al profesorado a usar la inteligencia artificial en una evaluación más justa, rápida y significativa.",
+b_about:"Descubre el proyecto",b_res:"Ver nuestros resultados",f_prog:"Programa",f_num:"Número de proyecto",f_coord:"Coordinador",f_cty:"Países socios",
+ab_h:"Convertir la evaluación en una herramienta de aprendizaje",
+ab_p1:"La evaluación no solo debe medir lo que sabe el alumnado: también debe ayudarle a aprender mejor. SMART-AI4Assessment reúne a docentes para explorar cómo la inteligencia artificial puede apoyar el diseño de evaluaciones, ofrecer retroalimentación a tiempo y ayudar a comprender los datos de aprendizaje.",
+ab_p2:"A través de talleres, observación en el aula e intercambio de buenas prácticas, el profesorado de los centros socios prueba herramientas de IA en sus propias aulas y convierte lo aprendido en una guía abierta para colegas de toda Europa.",
+obj_h:"Objetivos",obj:["Reforzar las competencias del profesorado en el uso de herramientas de IA para la evaluación.","Pasar de una medición centrada en el examen a una evaluación formativa que guíe el aprendizaje.","Ofrecer al alumnado una retroalimentación más rápida, clara y personalizada.","Promover un uso seguro, ético y transparente de la IA en los centros educativos.","Compartir buenas prácticas entre centros de cuatro países."],
+tg_h:"A quién se dirige",tg:["Docentes y equipos directivos","Alumnado de los centros socios","Familias y comunidad educativa"],
+pa_h:"Asociación",pa_p:"Cuatro organizaciones, cuatro países, un objetivo común.",r_co:"Coordinador",r_pa:"Socio",tba_n:"Nombre por confirmar",
+ac_h:"Actividades y movilidades",ac_p:"Nuestro recorrido desde la planificación hasta la difusión de resultados.",s_done:"Realizada",s_plan:"Prevista",tba_d:"Fechas por confirmar",
+acts:[["Actividad de aprendizaje, enseñanza y formación en Zaragoza","El profesorado de los centros socios se reunió en Zaragoza, con EuroCooperalia como anfitrión, para compartir prácticas de evaluación y explorar herramientas de IA en talleres."],["Movilidad en Polonia","Observación en el aula y trabajo conjunto en tareas de evaluación apoyadas por IA."],["Movilidad en Macedonia del Norte","Prueba de herramientas de retroalimentación y recopilación de buenas prácticas."],["Reunión final y difusión en Ağrı","Presentación de la guía docente y de los resultados del proyecto a la comunidad educativa local y europea."]],
+nw_h:"Noticias",news:[["Diciembre de 2026","Los socios se reúnen en Zaragoza","Docentes de los centros socios se reunieron en Zaragoza del 30 de noviembre al 4 de diciembre de 2026 en la primera actividad de movilidad y taller de socios del proyecto."],["Noviembre de 2026","Guía docente en preparación","Ha comenzado la elaboración de la Guía de Evaluación Apoyada por IA, un manual práctico para el profesorado."]],
+rs_h:"Resultados y recursos",res:[["Guía de evaluación apoyada por IA","Manual práctico en inglés para docentes sobre el uso de la IA en la evaluación."],["Presentación del proyecto","La presentación compartida en la reunión de socios de Zaragoza."],["Informes de actividades","Breves informes y fotografías de cada movilidad."]],
+dl:"Descargar",soon:"Próximamente",prep:"En preparación",
+tb_h:"Caja de herramientas docente",tools:[["Rúbricas con IA","Usa un asistente de IA para redactar una rúbrica y adapta después los criterios a tu clase."],["Cuestionarios de retroalimentación rápida","Los cuestionarios digitales breves dan retroalimentación inmediata y te muestran qué conviene volver a enseñar."],["Lee los datos de aprendizaje","Busca patrones en los resultados para planificar la siguiente clase, no solo para poner notas."],["Comprueba antes de confiar","Revisa siempre lo que produce la IA en cuanto a exactitud, equidad y privacidad del alumnado."]],
+ga_h:"Galería",ga_e:"Pronto añadiremos aquí fotografías de nuestras actividades.",prev:"Anterior",next:"Siguiente",
+co_h:"Contacto",co_p:"Para cualquier consulta sobre el proyecto, contacta con el centro coordinador.",c_sch:"Centro",c_adr:"Dirección",c_mail:"Correo electrónico",c_tel:"Teléfono",
+lk_h:"Enlaces útiles",l1:"Programa Erasmus+",l2:"Agencia Nacional de Turquía",l3:"Plataforma de Resultados de Proyectos Erasmus+",l4:"Plataforma Europea de Educación Escolar",
+disc:"Financiado por la Unión Europea. No obstante, los puntos de vista y opiniones expresados son únicamente los del autor o autores y no reflejan necesariamente los de la Unión Europea ni los de la Agencia Nacional de Turquía. Ni la Unión Europea ni la autoridad otorgante pueden ser consideradas responsables de ellos.",
+foot:"© 2026 Asociación del proyecto SMART-AI4Assessment."},
+
+pl:{n_about:"Projekt",n_partners:"Partnerzy",n_act:"Działania",n_news:"Aktualności",n_res:"Rezultaty",n_gal:"Galeria",n_contact:"Kontakt",lang:"Język",
+kick:"Erasmus+ KA210-SCH · Partnerstwo na małą skalę w edukacji szkolnej",title:"Od oceniania do uczenia się",sub:"Transformacja oceniania wspierana przez sztuczną inteligencję w edukacji szkolnej",
+lead:"Cztery szkoły i organizacje z Turcji, Hiszpanii, Polski i Macedonii Północnej współpracują, aby pomóc nauczycielom wykorzystywać sztuczną inteligencję do sprawiedliwszego, szybszego i bardziej wartościowego oceniania.",
+b_about:"Poznaj projekt",b_res:"Zobacz rezultaty",f_prog:"Program",f_num:"Numer projektu",f_coord:"Koordynator",f_cty:"Kraje partnerskie",
+ab_h:"Ocenianie jako narzędzie uczenia się",
+ab_p1:"Ocenianie nie powinno jedynie mierzyć wiedzy uczniów – powinno pomagać im lepiej się uczyć. SMART-AI4Assessment łączy nauczycieli, aby wspólnie sprawdzać, jak sztuczna inteligencja może wspierać przygotowywanie zadań, przekazywanie uczniom informacji zwrotnej na czas i analizę danych o uczeniu się.",
+ab_p2:"Podczas warsztatów, obserwacji lekcji i wymiany dobrych praktyk nauczyciele szkół partnerskich testują narzędzia AI we własnych klasach, a zdobyte doświadczenia przekształcają w otwarty przewodnik dla nauczycieli w całej Europie.",
+obj_h:"Cele",obj:["Rozwijanie umiejętności nauczycieli w zakresie korzystania z narzędzi AI w ocenianiu.","Przejście od pomiaru skupionego na sprawdzianach do oceniania kształtującego, które wspiera uczenie się.","Zapewnienie uczniom szybszej, jaśniejszej i bardziej spersonalizowanej informacji zwrotnej.","Promowanie bezpiecznego, etycznego i przejrzystego korzystania z AI w szkołach.","Wymiana dobrych praktyk między szkołami z czterech krajów."],
+tg_h:"Dla kogo",tg:["Nauczyciele i dyrektorzy szkół","Uczniowie szkół partnerskich","Rodziny i szersza społeczność edukacyjna"],
+pa_h:"Partnerstwo",pa_p:"Cztery organizacje, cztery kraje, jeden wspólny cel.",r_co:"Koordynator",r_pa:"Partner",tba_n:"Nazwa zostanie podana wkrótce",
+ac_h:"Działania i mobilności",ac_p:"Nasza droga od planowania do upowszechniania rezultatów.",s_done:"Zrealizowane",s_plan:"Planowane",tba_d:"Terminy zostaną ogłoszone",
+acts:[["Działanie edukacyjno-szkoleniowe w Saragossie","Nauczyciele szkół partnerskich spotkali się w Saragossie u EuroCooperalia, aby dzielić się praktykami oceniania i poznawać narzędzia AI podczas warsztatów."],["Mobilność w Polsce","Obserwacje lekcji i wspólna praca nad zadaniami oceniania wspieranymi przez AI."],["Mobilność w Macedonii Północnej","Testowanie narzędzi do informacji zwrotnej i zbieranie przykładów dobrych praktyk."],["Spotkanie końcowe i upowszechnianie w Ağrı","Prezentacja przewodnika dla nauczycieli i rezultatów projektu lokalnej i europejskiej społeczności edukacyjnej."]],
+nw_h:"Aktualności",news:[["Grudzień 2026","Partnerzy spotkali się w Saragossie","Nauczyciele ze szkół partnerskich spotkali się w Saragossie w dniach 30 listopada – 4 grudnia 2026 r. podczas pierwszej mobilności i warsztatów partnerskich projektu."],["Listopad 2026","Trwają prace nad przewodnikiem","Rozpoczęły się prace nad Przewodnikiem po ocenianiu wspieranym przez AI – praktycznym podręcznikiem dla nauczycieli."]],
+rs_h:"Rezultaty i zasoby",res:[["Przewodnik po ocenianiu wspieranym przez AI","Praktyczny podręcznik w języku angielskim dla nauczycieli o wykorzystaniu AI w ocenianiu."],["Prezentacja projektu","Prezentacja przedstawiona na spotkaniu partnerów w Saragossie."],["Sprawozdania z działań","Krótkie relacje i zdjęcia z każdej mobilności."]],
+dl:"Pobierz",soon:"Wkrótce",prep:"W przygotowaniu",
+tb_h:"Przybornik nauczyciela",tools:[["Kryteria oceniania z AI","Przygotuj z asystentem AI projekt kryteriów oceniania, a potem dostosuj je do swojej klasy."],["Szybkie quizy z informacją zwrotną","Krótkie quizy cyfrowe dają uczniom natychmiastową informację zwrotną, a tobie pokazują, co warto powtórzyć."],["Czytaj dane o uczeniu się","Szukaj prawidłowości w wynikach, aby zaplanować kolejną lekcję, a nie tylko wystawić ocenę."],["Sprawdzaj, zanim zaufasz","Zawsze weryfikuj wyniki AI pod kątem poprawności, sprawiedliwości i prywatności uczniów."]],
+ga_h:"Galeria",ga_e:"Wkrótce dodamy tu zdjęcia z naszych działań.",prev:"Poprzednie",next:"Następne",
+co_h:"Kontakt",co_p:"W sprawie projektu prosimy o kontakt ze szkołą koordynującą.",c_sch:"Szkoła",c_adr:"Adres",c_mail:"E-mail",c_tel:"Telefon",
+lk_h:"Przydatne linki",l1:"Program Erasmus+",l2:"Turecka Agencja Narodowa",l3:"Platforma rezultatów projektów Erasmus+",l4:"Europejska Platforma Edukacji Szkolnej",
+disc:"Sfinansowane ze środków UE. Wyrażone poglądy i opinie są jedynie opiniami autora lub autorów i niekoniecznie odzwierciedlają poglądy i opinie Unii Europejskiej lub Tureckiej Agencji Narodowej. Unia Europejska ani podmiot udzielający wsparcia nie mogą ponosić za nie odpowiedzialności.",
+foot:"© 2026 Partnerstwo projektu SMART-AI4Assessment."},
+
+mk:{n_about:"Проект",n_partners:"Партнери",n_act:"Активности",n_news:"Вести",n_res:"Резултати",n_gal:"Галерија",n_contact:"Контакт",lang:"Јазик",
+kick:"Еразмус+ KA210-SCH · Партнерство од мал обем во училишното образование",title:"Од оценување кон учење",sub:"Трансформација на оценувањето поддржана од вештачка интелигенција во училишното образование",
+lead:"Четири училишта и организации од Турција, Шпанија, Полска и Северна Македонија работат заедно за да им помогнат на наставниците да ја користат вештачката интелигенција за поправедно, побрзо и позначајно оценување.",
+b_about:"Откријте го проектот",b_res:"Погледнете ги резултатите",f_prog:"Програма",f_num:"Број на проект",f_coord:"Координатор",f_cty:"Партнерски земји",
+ab_h:"Оценувањето како алатка за учење",
+ab_p1:"Оценувањето не треба само да мери што знаат учениците – треба да им помогне подобро да учат. SMART-AI4Assessment ги обединува наставниците за да истражат како вештачката интелигенција може да помогне при подготовка на задачи за оценување, навремена повратна информација и разбирање на податоците за учењето.",
+ab_p2:"Преку работилници, следење на часови и споделување добри практики, наставниците од партнерските училишта ги испробуваат алатките со ВИ во своите училници и своето искуство го претвораат во отворен прирачник за колегите низ Европа.",
+obj_h:"Цели",obj:["Зајакнување на вештините на наставниците за користење алатки со ВИ во оценувањето.","Премин од мерење насочено кон тестови кон формативно оценување што го води учењето.","Побрза, појасна и поперсонализирана повратна информација за учениците.","Промовирање безбедна, етичка и транспарентна употреба на ВИ во училиштата.","Споделување добри практики меѓу училишта од четири земји."],
+tg_h:"За кого е наменет",tg:["Наставници и раководители на училишта","Ученици од партнерските училишта","Семејства и пошироката образовна заедница"],
+pa_h:"Партнерство",pa_p:"Четири организации, четири земји, една заедничка цел.",r_co:"Координатор",r_pa:"Партнер",tba_n:"Името ќе биде објавено наскоро",
+ac_h:"Активности и мобилности",ac_p:"Нашето патување од планирање до споделување на резултатите.",s_done:"Реализирано",s_plan:"Планирано",tba_d:"Датумите ќе бидат објавени",
+acts:[["Активност за учење, настава и обука во Сарагоса","Наставниците од партнерските училишта се сретнаа во Сарагоса, како гости на EuroCooperalia, за да споделат практики на оценување и да истражат алатки со ВИ на работилници."],["Мобилност во Полска","Следење на часови и заедничка работа на задачи за оценување поддржани од ВИ."],["Мобилност во Северна Македонија","Испробување алатки за повратна информација и собирање примери на добри практики."],["Завршна средба и дисеминација во Агри","Презентирање на прирачникот за наставници и резултатите од проектот пред локалната и европската образовна заедница."]],
+nw_h:"Вести",news:[["Декември 2026","Партнерите се сретнаа во Сарагоса","Наставници од партнерските училишта се сретнаа во Сарагоса од 30 ноември до 4 декември 2026 година на првата мобилност и партнерска работилница на проектот."],["Ноември 2026","Прирачникот за наставници е во подготовка","Започна работата на Прирачникот за оценување поддржано од ВИ, практичен водич за наставниците."]],
+rs_h:"Резултати и ресурси",res:[["Прирачник за оценување поддржано од ВИ","Практичен прирачник на англиски јазик за наставниците за употреба на ВИ во оценувањето."],["Презентација на проектот","Презентацијата претставена на партнерската средба во Сарагоса."],["Извештаи од активностите","Кратки извештаи и фотографии од секоја мобилност."]],
+dl:"Преземи",soon:"Наскоро",prep:"Во подготовка",
+tb_h:"Алатник за наставници",tools:[["Рубрики со ВИ","Подгответе нацрт-рубрика со асистент со ВИ, а потоа прилагодете ги критериумите за вашиот клас."],["Квизови за брза повратна информација","Кратките дигитални квизови им даваат на учениците веднаш повратна информација, а вам ви покажуваат што треба повторно да се објасни."],["Читајте ги податоците за учењето","Барајте обрасци во резултатите за да го планирате следниот час, а не само за да дадете оценка."],["Проверете пред да верувате","Секогаш проверувајте го она што го дава ВИ од аспект на точност, праведност и приватност на учениците."]],
+ga_h:"Галерија",ga_e:"Наскоро тука ќе додадеме фотографии од нашите активности.",prev:"Претходна",next:"Следна",
+co_h:"Контакт",co_p:"За прашања во врска со проектот, обратете се до училиштето-координатор.",c_sch:"Училиште",c_adr:"Адреса",c_mail:"Е-пошта",c_tel:"Телефон",
+lk_h:"Корисни врски",l1:"Програмата Еразмус+",l2:"Турска национална агенција",l3:"Платформа за резултати од проекти Еразмус+",l4:"Европска платформа за училишно образование",
+disc:"Финансирано од Европската Унија. Изнесените ставови и мислења се само на авторот/авторите и не ги одразуваат нужно ставовите на Европската Унија или на Турската национална агенција. Ниту Европската Унија ниту давателот на грантот не можат да се сметаат за одговорни за нив.",
+foot:"© 2026 Партнерство на проектот SMART-AI4Assessment."}
+};
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+let L = "en";
+const t = k => (T[L] && T[L][k] !== undefined) ? T[L][k] : T.en[k];
+
+const ICONS = [
+  '<svg viewBox="0 0 44 44"><rect x="8" y="4" width="28" height="36" rx="4" fill="#003399"/><path d="M14 14h16M14 20h16M14 26h10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="33" r="7" fill="#ffcc00"/></svg>',
+  '<svg viewBox="0 0 44 44"><rect x="4" y="8" width="36" height="24" rx="4" fill="#003399"/><path d="M11 25l6-7 5 4 9-9" fill="none" stroke="#ffcc00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 32v6M15 38h14" stroke="#003399" stroke-width="3" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 44 44"><rect x="4" y="9" width="36" height="28" rx="5" fill="#003399"/><circle cx="16" cy="19" r="4" fill="#ffcc00"/><path d="M6 34l11-10 7 6 6-5 10 9" fill="#5f86e0"/></svg>'
+];
+
+function render(){
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
+  $("obj").innerHTML = t("obj").map(o => `<li><span>${esc(o)}</span></li>`).join("");
+  $("tg").innerHTML = t("tg").map(o => `<li>${esc(o)}</li>`).join("");
+
+  $("pg").innerHTML = CONFIG.partners.map(p => `
+    <article class="pc">
+      <div class="cc">${esc(p.c.toUpperCase())}</div>
+      <div class="nm${p.name ? "" : " tba"}">${esc(p.name || t("tba_n"))}</div>
+      <div class="loc">${esc([p.city, CN[p.c][L]].filter(Boolean).join(", "))}</div>
+      <div class="sp"></div>
+      <span class="role${p.coord ? " co" : ""}">${esc(p.coord ? t("r_co") : t("r_pa"))}</span>
+    </article>`).join("");
+
+  $("tl").innerHTML = t("acts").map((a, i) => {
+    const c = CONFIG.activities[i] || {}, d = c.date && (c.date[L] || c.date.en);
+    return `<li><div class="dt${d ? "" : " tba"}">${esc(d || t("tba_d"))}</div>
+      <div><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p><span class="st${c.done ? " ok" : ""}">${esc(c.done ? t("s_done") : t("s_plan"))}</span></div></li>`;
+  }).join("");
+
+  $("ng").innerHTML = t("news").map((n, i) => {
+    const img = CONFIG.newsImages[i];
+    const ph = img ? `<img class="ph" src="${esc(img)}" alt="">` :
+      `<svg class="ph" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="160" fill="#003399"/><circle cx="${i ? 250 : 70}" cy="80" r="110" fill="#0d43b0"/><use href="#st" x="${i ? 136 : 140}" y="52" width="${i ? 48 : 40}" height="${i ? 48 : 40}"/></svg>`;
+    return `<article class="nw">${ph}<div class="bd"><time>${esc(n[0])}</time><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div></article>`;
+  }).join("");
+
+  const keys = ["guide", "pres", "rep"];
+  $("rg").innerHTML = t("res").map((r, i) => {
+    const f = CONFIG.files[keys[i]];
+    const act = f ? `<a class="dl" href="${esc(f)}" download>${esc(t("dl"))}</a>` : `<span class="pill">${esc(i === 0 ? t("prep") : t("soon"))}</span>`;
+    return `<article class="rc">${ICONS[i]}<h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><div class="act">${act}</div></article>`;
+  }).join("");
+
+  $("tb").innerHTML = t("tools").map((x, i) => `<div><span>${i + 1}</span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join("");
+
+  if (CONFIG.gallery.length) {
+    $("gal").innerHTML = `<div class="gl" id="gl">${CONFIG.gallery.map(g => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption || "")}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}</div>
+      <div class="gnav"><button type="button" id="gp" aria-label="${esc(t("prev"))}">‹</button><button type="button" id="gn" aria-label="${esc(t("next"))}">›</button></div>`;
+    const gl = $("gl"), step = d => gl.scrollBy({ left: d * gl.clientWidth * .8, behavior: "smooth" });
+    $("gp").onclick = () => step(-1); $("gn").onclick = () => step(1);
+    gl.tabIndex = 0; gl.onkeydown = e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); };
+  } else {
+    $("gal").innerHTML = `<div class="empty"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="28" r="5" fill="#ffcc00"/><path d="M10 48l14-12 9 8 8-6 13 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>${esc(t("ga_e"))}</div>`;
+  }
+
+  const rows = [[t("c_sch"), "Akşemsettin Ortaokulu"], [t("c_adr"), CONFIG.address]];
+  if (CONFIG.email) rows.push([t("c_mail"), `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`, 1]);
+  if (CONFIG.phone) rows.push([t("c_tel"), CONFIG.phone]);
+  $("cdl").innerHTML = rows.map(r => `<dt>${esc(r[0])}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd>`).join("");
+  $("lk").innerHTML = LINKS.map(([u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t(k))}</a></li>`).join("");
+}
+
+/* EU amblemi yıldızları (resmî logo dosyası eklenirse bu bölüm değiştirilebilir) */
+$("stars").innerHTML = Array.from({ length: 12 }, (_, i) => {
+  const a = i * Math.PI / 6, x = 150 + 66.7 * Math.sin(a), y = 100 - 66.7 * Math.cos(a);
+  return `<use href="#st" x="${(x - 11).toFixed(1)}" y="${(y - 11).toFixed(1)}" width="22" height="22"/>`;
+}).join("");
+
+const sel = $("lang");
+let saved = null;
+try { saved = localStorage.getItem("ka210-lang"); } catch (e) {}
+if (saved && T[saved]) L = saved;
+else { const b = (navigator.language || "").slice(0, 2); if (T[b]) L = b; }
+sel.value = L;
+sel.addEventListener("change", () => { L = sel.value; try { localStorage.setItem("ka210-lang", L); } catch (e) {} render(); });
+render();
+}
+</script>
+</body>
+</html>
