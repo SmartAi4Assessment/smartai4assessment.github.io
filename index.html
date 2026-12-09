@@ -79,6 +79,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800;letter-spacing:-.01em}
 .sub{font:600 clamp(18px,1.9vw,22px)/1.35 Manrope,sans-serif;margin:14px 0 0;color:#dfe7ff}
 .hero .lead{color:#c9d5f7}
+.slogan{margin:16px 0 0;padding-left:14px;border-left:4px solid var(--yel);font:700 clamp(17px,1.7vw,20px)/1.35 Manrope,sans-serif;color:var(--yel)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
 .b1{background:var(--yel);color:#0b1a44}.b2{border:2px solid rgba(255,255,255,.55);color:#fff}
@@ -97,6 +98,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
       <p class="kick" data-i="kick">Erasmus+ KA210-SCH · Small-scale partnership in school education</p>
       <h1 data-i="title">From Assessment to Learning</h1>
       <p class="sub" data-i="sub">AI-Powered Assessment-Evaluation Transformation in School Education</p>
+      <p class="slogan" data-i="slogan">AI for fair assessment, better learning, stronger future</p>
       <p class="lead" data-i="lead">Four schools and organisations from Türkiye, Spain, Poland and North Macedonia work together to help teachers use artificial intelligence for fairer, faster and more meaningful assessment.</p>
       <div class="btns"><a class="btn b1" href="#about" data-i="b_about">Discover the project</a><a class="btn b2" href="#results" data-i="b_res">See our results</a></div>
       <dl class="facts">
@@ -331,9 +333,10 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
    AYARLAR — Siteyi güncellemek için çoğunlukla yalnızca burayı düzenleyin.
    ================================================================ */
 const CONFIG = {
-  email: "",                       // örn. "123456@meb.k12.tr" — boş kalırsa gösterilmez
+  email: "753559@meb.k12.tr",
   phone: "",                       // örn. "+90 472 000 00 00"
-  address: "Ağrı, Türkiye",
+  address: "Mehmet Akif Ersoy Mah. Cimikan Yolu Cad. Musa Şahbal No: 10 İç Kapı No: 1, Merkez / Ağrı, Türkiye",
+  website: "https://agriaksemsettinortaokulu.meb.k12.tr/",
   partners: [
     { name: "Akşemsettin Ortaokulu", city: "Ağrı", c: "tr", coord: true, addr: "" },
     { name: "Asociación Europea de Cooperación e Inclusión (EuroCooperalia)", city: "Zaragoza", c: "es",
@@ -348,8 +351,7 @@ const CONFIG = {
   // Faaliyet tarihleri: boş bırakılırsa "Tarihler daha sonra duyurulacak" yazar
   activities: [
     { done: true,  date: { en:"30 Nov – 4 Dec 2026", tr:"30 Kasım – 4 Aralık 2026", es:"30 nov – 4 dic 2026", pl:"30 lis – 4 gru 2026", mk:"30 ноем. – 4 дек. 2026" } },
-    { done: false, date: null },
-    { done: false, date: null },
+    { done: false, date: { en:"19–23 April 2027", tr:"19–23 Nisan 2027", es:"19–23 abr 2027", pl:"19–23 kwi 2027", mk:"19–23 април 2027" } },
     { done: false, date: null }
   ],
   // Haber fotoğrafları (isteğe bağlı): news ile aynı sırada, örn. "images/zaragoza.jpg"
@@ -375,7 +377,7 @@ const LINKS = [
 ];
 
 const T = {
-en:{n_about:"Project",n_partners:"Partners",n_act:"Activities",n_news:"News",n_res:"Results",n_gal:"Gallery",n_contact:"Contact",lang:"Language",
+en:{slogan:"AI for fair assessment, better learning, stronger future",n_about:"Project",n_partners:"Partners",n_act:"Activities",n_news:"News",n_res:"Results",n_gal:"Gallery",n_contact:"Contact",lang:"Language",
 kick:"Erasmus+ KA210-SCH · Small-scale partnership in school education",title:"From Assessment to Learning",sub:"AI-Powered Assessment-Evaluation Transformation in School Education",
 lead:"Four schools and organisations from Türkiye, Spain, Poland and North Macedonia work together to help teachers use artificial intelligence for fairer, faster and more meaningful assessment.",
 b_about:"Discover the project",b_res:"See our results",f_prog:"Programme",f_num:"Project number",f_coord:"Coordinator",f_cty:"Partner countries",
@@ -386,18 +388,18 @@ obj_h:"Objectives",obj:["Strengthen teachers' skills in using AI tools for asses
 tg_h:"Who it is for",tg:["Teachers and school leaders","Students in partner schools","Families and the wider education community"],
 pa_h:"Partnership",pa_p:"Four organisations, four countries, one shared goal.",r_co:"Coordinator",r_pa:"Partner",tba_n:"Name to be announced",
 ac_h:"Activities and mobilities",ac_p:"Our journey from planning to sharing results.",s_done:"Completed",s_plan:"Planned",tba_d:"Dates to be announced",
-acts:[["Learning, teaching and training activity in Zaragoza","Partner teachers met in Zaragoza, hosted by EuroCooperalia, to share assessment practices and explore AI-supported tools in workshops."],["Mobility in Poland","Classroom observation and joint work on AI-supported assessment tasks."],["Mobility in North Macedonia","Testing feedback tools and collecting examples of good practice."],["Final meeting and dissemination in Ağrı","Presenting the teacher guide and project results to the local and European education community."]],
+acts:[["Learning, teaching and training activity in Zaragoza","Partner teachers met in Zaragoza, hosted by EuroCooperalia, to share assessment practices and explore AI-supported tools in workshops."],["Mobility in Szczecin, Poland","Classroom observation and joint work on AI-supported assessment tasks."],["Mobility in Skopje, North Macedonia","Testing feedback tools and collecting examples of good practice."]],
 nw_h:"News",news:[["December 2026","Partners meet in Zaragoza","Teachers from the partner schools came together in Zaragoza from 30 November to 4 December 2026 for the project's first mobility activity and partner workshop."],["November 2026","Teacher guide in preparation","Work has started on the AI-Supported Assessment and Evaluation Guide, a practical handbook for teachers."]],
 rs_h:"Results and resources",res:[["AI-Supported Assessment and Evaluation Guide","A practical English handbook for teachers on using AI in assessment."],["Project presentation","The presentation introduced at the Zaragoza partner meeting."],["Activity reports","Short reports and photos from each mobility."]],
 dl:"Download",soon:"Coming soon",prep:"In preparation",
 tb_h:"Teacher toolbox",tools:[["Draft rubrics with AI","Use an AI assistant to draft a rubric, then adapt the criteria to your class."],["Quick feedback quizzes","Short digital quizzes give students instant feedback and show you what to re-teach."],["Read the learning data","Look for patterns in results to plan the next lesson, not just to give grades."],["Check before you trust","Always review AI output for accuracy, fairness and student privacy."]],
 ga_h:"Gallery",ga_e:"Photos from our activities will be added here soon.",prev:"Previous",next:"Next",
-co_h:"Contact",co_p:"For questions about the project, please contact the coordinating school.",c_sch:"School",c_adr:"Address",c_mail:"E-mail",c_tel:"Phone",
+co_h:"Contact",co_p:"For questions about the project, please contact the coordinating school.",c_sch:"School",c_adr:"Address",c_mail:"E-mail",c_tel:"Phone",c_web:"School website",
 lk_h:"Useful links",l1:"Erasmus+ Programme",l2:"Turkish National Agency",l3:"Erasmus+ Project Results Platform",l4:"European School Education Platform",
 disc:"Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Turkish National Agency. Neither the European Union nor the granting authority can be held responsible for them.",
 foot:"© 2026 SMART-AI4Assessment project partnership."},
 
-tr:{n_about:"Proje",n_partners:"Ortaklar",n_act:"Faaliyetler",n_news:"Haberler",n_res:"Çıktılar",n_gal:"Galeri",n_contact:"İletişim",lang:"Dil",
+tr:{slogan:"Adil ölçme, daha iyi öğrenme ve daha güçlü bir gelecek için yapay zekâ",n_about:"Proje",n_partners:"Ortaklar",n_act:"Faaliyetler",n_news:"Haberler",n_res:"Çıktılar",n_gal:"Galeri",n_contact:"İletişim",lang:"Dil",
 kick:"Erasmus+ KA210-SCH · Okul eğitiminde küçük ölçekli ortaklık",title:"Ölçmeden Öğrenmeye",sub:"Okul Eğitiminde Yapay Zekâ Destekli Ölçme-Değerlendirme Dönüşümü",
 lead:"Türkiye, İspanya, Polonya ve Kuzey Makedonya'dan dört kurum, öğretmenlerin yapay zekâyı daha adil, hızlı ve anlamlı bir ölçme-değerlendirme için kullanmasına destek olmak üzere birlikte çalışıyor.",
 b_about:"Projeyi keşfedin",b_res:"Çıktılarımızı görün",f_prog:"Program",f_num:"Proje numarası",f_coord:"Koordinatör",f_cty:"Ortak ülkeler",
@@ -408,18 +410,18 @@ obj_h:"Hedefler",obj:["Öğretmenlerin ölçme-değerlendirmede yapay zekâ ara�
 tg_h:"Kimler için",tg:["Öğretmenler ve okul yöneticileri","Ortak okullardaki öğrenciler","Aileler ve geniş eğitim topluluğu"],
 pa_h:"Ortaklık",pa_p:"Dört kurum, dört ülke, tek ortak hedef.",r_co:"Koordinatör",r_pa:"Ortak",tba_n:"Kurum adı yakında eklenecek",
 ac_h:"Faaliyetler ve hareketlilikler",ac_p:"Planlamadan sonuçların paylaşımına uzanan yolculuğumuz.",s_done:"Tamamlandı",s_plan:"Planlandı",tba_d:"Tarihler daha sonra duyurulacak",
-acts:[["Zaragoza'da öğrenme, öğretme ve eğitim faaliyeti","Ortak öğretmenler EuroCooperalia ev sahipliğinde Zaragoza'da bir araya gelerek ölçme-değerlendirme uygulamalarını paylaştı ve çalıştaylarda yapay zekâ destekli araçları inceledi."],["Polonya hareketliliği","Sınıf gözlemleri ve yapay zekâ destekli ölçme görevleri üzerine ortak çalışma."],["Kuzey Makedonya hareketliliği","Geri bildirim araçlarının denenmesi ve iyi uygulama örneklerinin derlenmesi."],["Ağrı'da kapanış toplantısı ve yaygınlaştırma","Öğretmen rehberinin ve proje çıktılarının yerel ve Avrupa eğitim topluluğuna tanıtılması."]],
+acts:[["Zaragoza'da öğrenme, öğretme ve eğitim faaliyeti","Ortak öğretmenler EuroCooperalia ev sahipliğinde Zaragoza'da bir araya gelerek ölçme-değerlendirme uygulamalarını paylaştı ve çalıştaylarda yapay zekâ destekli araçları inceledi."],["Szczecin (Polonya) hareketliliği","Sınıf gözlemleri ve yapay zekâ destekli ölçme görevleri üzerine ortak çalışma."],["Üsküp (Kuzey Makedonya) hareketliliği","Geri bildirim araçlarının denenmesi ve iyi uygulama örneklerinin derlenmesi."]],
 nw_h:"Haberler",news:[["Aralık 2026","Ortaklar Zaragoza'da buluştu","Ortak okulların öğretmenleri, projenin ilk hareketlilik faaliyeti ve ortaklar çalıştayı için 30 Kasım – 4 Aralık 2026 tarihlerinde Zaragoza'da bir araya geldi."],["Kasım 2026","Öğretmen rehberi hazırlanıyor","Öğretmenler için uygulamalı bir el kitabı olan Yapay Zekâ Destekli Ölçme ve Değerlendirme Rehberi üzerinde çalışmalar başladı."]],
 rs_h:"Çıktılar ve kaynaklar",res:[["Yapay Zekâ Destekli Ölçme ve Değerlendirme Rehberi","Ölçme-değerlendirmede yapay zekâ kullanımına dair öğretmenler için İngilizce uygulamalı el kitabı."],["Proje sunumu","Zaragoza ortaklar toplantısında tanıtılan proje sunumu."],["Faaliyet raporları","Her hareketlilikten kısa raporlar ve fotoğraflar."]],
 dl:"İndir",soon:"Yakında",prep:"Hazırlanıyor",
 tb_h:"Öğretmen araç kutusu",tools:[["Yapay zekâ ile rubrik taslağı","Bir yapay zekâ asistanıyla rubrik taslağı oluşturun, ardından ölçütleri sınıfınıza uyarlayın."],["Hızlı geri bildirim testleri","Kısa dijital testler öğrencilere anında geri bildirim verir, size de neyi yeniden öğretmeniz gerektiğini gösterir."],["Öğrenme verisini okuyun","Sonuçlardaki örüntüleri yalnızca not vermek için değil, bir sonraki dersi planlamak için kullanın."],["Güvenmeden önce kontrol edin","Yapay zekâ çıktısını doğruluk, adalet ve öğrenci mahremiyeti açısından mutlaka gözden geçirin."]],
 ga_h:"Galeri",ga_e:"Faaliyetlerimizden fotoğraflar yakında burada olacak.",prev:"Önceki",next:"Sonraki",
-co_h:"İletişim",co_p:"Proje hakkındaki sorularınız için koordinatör okulla iletişime geçebilirsiniz.",c_sch:"Okul",c_adr:"Adres",c_mail:"E-posta",c_tel:"Telefon",
+co_h:"İletişim",co_p:"Proje hakkındaki sorularınız için koordinatör okulla iletişime geçebilirsiniz.",c_sch:"Okul",c_adr:"Adres",c_mail:"E-posta",c_tel:"Telefon",c_web:"Okul web sitesi",
 lk_h:"Faydalı bağlantılar",l1:"Erasmus+ Programı",l2:"Türkiye Ulusal Ajansı",l3:"Erasmus+ Proje Sonuçları Platformu",l4:"Avrupa Okul Eğitimi Platformu",
 disc:"Avrupa Birliği tarafından finanse edilmektedir. Ancak ifade edilen görüş ve düşünceler yalnızca yazar(lar)a aittir ve Avrupa Birliği'nin veya Türkiye Ulusal Ajansı'nın görüşlerini yansıtmayabilir. Avrupa Birliği veya hibe veren makam bu görüşlerden sorumlu tutulamaz.",
 foot:"© 2026 SMART-AI4Assessment proje ortaklığı."},
 
-es:{n_about:"Proyecto",n_partners:"Socios",n_act:"Actividades",n_news:"Noticias",n_res:"Resultados",n_gal:"Galería",n_contact:"Contacto",lang:"Idioma",
+es:{slogan:"IA para una evaluación justa, un mejor aprendizaje y un futuro más sólido",n_about:"Proyecto",n_partners:"Socios",n_act:"Actividades",n_news:"Noticias",n_res:"Resultados",n_gal:"Galería",n_contact:"Contacto",lang:"Idioma",
 kick:"Erasmus+ KA210-SCH · Asociación a pequeña escala en educación escolar",title:"De la evaluación al aprendizaje",sub:"Transformación de la evaluación impulsada por la IA en la educación escolar",
 lead:"Cuatro centros y organizaciones de Turquía, España, Polonia y Macedonia del Norte trabajan juntos para ayudar al profesorado a usar la inteligencia artificial en una evaluación más justa, rápida y significativa.",
 b_about:"Descubre el proyecto",b_res:"Ver nuestros resultados",f_prog:"Programa",f_num:"Número de proyecto",f_coord:"Coordinador",f_cty:"Países socios",
@@ -430,18 +432,18 @@ obj_h:"Objetivos",obj:["Reforzar las competencias del profesorado en el uso de h
 tg_h:"A quién se dirige",tg:["Docentes y equipos directivos","Alumnado de los centros socios","Familias y comunidad educativa"],
 pa_h:"Asociación",pa_p:"Cuatro organizaciones, cuatro países, un objetivo común.",r_co:"Coordinador",r_pa:"Socio",tba_n:"Nombre por confirmar",
 ac_h:"Actividades y movilidades",ac_p:"Nuestro recorrido desde la planificación hasta la difusión de resultados.",s_done:"Realizada",s_plan:"Prevista",tba_d:"Fechas por confirmar",
-acts:[["Actividad de aprendizaje, enseñanza y formación en Zaragoza","El profesorado de los centros socios se reunió en Zaragoza, con EuroCooperalia como anfitrión, para compartir prácticas de evaluación y explorar herramientas de IA en talleres."],["Movilidad en Polonia","Observación en el aula y trabajo conjunto en tareas de evaluación apoyadas por IA."],["Movilidad en Macedonia del Norte","Prueba de herramientas de retroalimentación y recopilación de buenas prácticas."],["Reunión final y difusión en Ağrı","Presentación de la guía docente y de los resultados del proyecto a la comunidad educativa local y europea."]],
+acts:[["Actividad de aprendizaje, enseñanza y formación en Zaragoza","El profesorado de los centros socios se reunió en Zaragoza, con EuroCooperalia como anfitrión, para compartir prácticas de evaluación y explorar herramientas de IA en talleres."],["Movilidad en Szczecin (Polonia)","Observación en el aula y trabajo conjunto en tareas de evaluación apoyadas por IA."],["Movilidad en Skopie (Macedonia del Norte)","Prueba de herramientas de retroalimentación y recopilación de buenas prácticas."]],
 nw_h:"Noticias",news:[["Diciembre de 2026","Los socios se reúnen en Zaragoza","Docentes de los centros socios se reunieron en Zaragoza del 30 de noviembre al 4 de diciembre de 2026 en la primera actividad de movilidad y taller de socios del proyecto."],["Noviembre de 2026","Guía docente en preparación","Ha comenzado la elaboración de la Guía de Evaluación Apoyada por IA, un manual práctico para el profesorado."]],
 rs_h:"Resultados y recursos",res:[["Guía de evaluación apoyada por IA","Manual práctico en inglés para docentes sobre el uso de la IA en la evaluación."],["Presentación del proyecto","La presentación compartida en la reunión de socios de Zaragoza."],["Informes de actividades","Breves informes y fotografías de cada movilidad."]],
 dl:"Descargar",soon:"Próximamente",prep:"En preparación",
 tb_h:"Caja de herramientas docente",tools:[["Rúbricas con IA","Usa un asistente de IA para redactar una rúbrica y adapta después los criterios a tu clase."],["Cuestionarios de retroalimentación rápida","Los cuestionarios digitales breves dan retroalimentación inmediata y te muestran qué conviene volver a enseñar."],["Lee los datos de aprendizaje","Busca patrones en los resultados para planificar la siguiente clase, no solo para poner notas."],["Comprueba antes de confiar","Revisa siempre lo que produce la IA en cuanto a exactitud, equidad y privacidad del alumnado."]],
 ga_h:"Galería",ga_e:"Pronto añadiremos aquí fotografías de nuestras actividades.",prev:"Anterior",next:"Siguiente",
-co_h:"Contacto",co_p:"Para cualquier consulta sobre el proyecto, contacta con el centro coordinador.",c_sch:"Centro",c_adr:"Dirección",c_mail:"Correo electrónico",c_tel:"Teléfono",
+co_h:"Contacto",co_p:"Para cualquier consulta sobre el proyecto, contacta con el centro coordinador.",c_sch:"Centro",c_adr:"Dirección",c_mail:"Correo electrónico",c_tel:"Teléfono",c_web:"Web del centro",
 lk_h:"Enlaces útiles",l1:"Programa Erasmus+",l2:"Agencia Nacional de Turquía",l3:"Plataforma de Resultados de Proyectos Erasmus+",l4:"Plataforma Europea de Educación Escolar",
 disc:"Financiado por la Unión Europea. No obstante, los puntos de vista y opiniones expresados son únicamente los del autor o autores y no reflejan necesariamente los de la Unión Europea ni los de la Agencia Nacional de Turquía. Ni la Unión Europea ni la autoridad otorgante pueden ser consideradas responsables de ellos.",
 foot:"© 2026 Asociación del proyecto SMART-AI4Assessment."},
 
-pl:{n_about:"Projekt",n_partners:"Partnerzy",n_act:"Działania",n_news:"Aktualności",n_res:"Rezultaty",n_gal:"Galeria",n_contact:"Kontakt",lang:"Język",
+pl:{slogan:"AI dla sprawiedliwego oceniania, lepszego uczenia się i silniejszej przyszłości",n_about:"Projekt",n_partners:"Partnerzy",n_act:"Działania",n_news:"Aktualności",n_res:"Rezultaty",n_gal:"Galeria",n_contact:"Kontakt",lang:"Język",
 kick:"Erasmus+ KA210-SCH · Partnerstwo na małą skalę w edukacji szkolnej",title:"Od oceniania do uczenia się",sub:"Transformacja oceniania wspierana przez sztuczną inteligencję w edukacji szkolnej",
 lead:"Cztery szkoły i organizacje z Turcji, Hiszpanii, Polski i Macedonii Północnej współpracują, aby pomóc nauczycielom wykorzystywać sztuczną inteligencję do sprawiedliwszego, szybszego i bardziej wartościowego oceniania.",
 b_about:"Poznaj projekt",b_res:"Zobacz rezultaty",f_prog:"Program",f_num:"Numer projektu",f_coord:"Koordynator",f_cty:"Kraje partnerskie",
@@ -452,18 +454,18 @@ obj_h:"Cele",obj:["Rozwijanie umiejętności nauczycieli w zakresie korzystania 
 tg_h:"Dla kogo",tg:["Nauczyciele i dyrektorzy szkół","Uczniowie szkół partnerskich","Rodziny i szersza społeczność edukacyjna"],
 pa_h:"Partnerstwo",pa_p:"Cztery organizacje, cztery kraje, jeden wspólny cel.",r_co:"Koordynator",r_pa:"Partner",tba_n:"Nazwa zostanie podana wkrótce",
 ac_h:"Działania i mobilności",ac_p:"Nasza droga od planowania do upowszechniania rezultatów.",s_done:"Zrealizowane",s_plan:"Planowane",tba_d:"Terminy zostaną ogłoszone",
-acts:[["Działanie edukacyjno-szkoleniowe w Saragossie","Nauczyciele szkół partnerskich spotkali się w Saragossie u EuroCooperalia, aby dzielić się praktykami oceniania i poznawać narzędzia AI podczas warsztatów."],["Mobilność w Polsce","Obserwacje lekcji i wspólna praca nad zadaniami oceniania wspieranymi przez AI."],["Mobilność w Macedonii Północnej","Testowanie narzędzi do informacji zwrotnej i zbieranie przykładów dobrych praktyk."],["Spotkanie końcowe i upowszechnianie w Ağrı","Prezentacja przewodnika dla nauczycieli i rezultatów projektu lokalnej i europejskiej społeczności edukacyjnej."]],
+acts:[["Działanie edukacyjno-szkoleniowe w Saragossie","Nauczyciele szkół partnerskich spotkali się w Saragossie u EuroCooperalia, aby dzielić się praktykami oceniania i poznawać narzędzia AI podczas warsztatów."],["Mobilność w Szczecinie","Obserwacje lekcji i wspólna praca nad zadaniami oceniania wspieranymi przez AI."],["Mobilność w Skopje (Macedonia Północna)","Testowanie narzędzi do informacji zwrotnej i zbieranie przykładów dobrych praktyk."]],
 nw_h:"Aktualności",news:[["Grudzień 2026","Partnerzy spotkali się w Saragossie","Nauczyciele ze szkół partnerskich spotkali się w Saragossie w dniach 30 listopada – 4 grudnia 2026 r. podczas pierwszej mobilności i warsztatów partnerskich projektu."],["Listopad 2026","Trwają prace nad przewodnikiem","Rozpoczęły się prace nad Przewodnikiem po ocenianiu wspieranym przez AI – praktycznym podręcznikiem dla nauczycieli."]],
 rs_h:"Rezultaty i zasoby",res:[["Przewodnik po ocenianiu wspieranym przez AI","Praktyczny podręcznik w języku angielskim dla nauczycieli o wykorzystaniu AI w ocenianiu."],["Prezentacja projektu","Prezentacja przedstawiona na spotkaniu partnerów w Saragossie."],["Sprawozdania z działań","Krótkie relacje i zdjęcia z każdej mobilności."]],
 dl:"Pobierz",soon:"Wkrótce",prep:"W przygotowaniu",
 tb_h:"Przybornik nauczyciela",tools:[["Kryteria oceniania z AI","Przygotuj z asystentem AI projekt kryteriów oceniania, a potem dostosuj je do swojej klasy."],["Szybkie quizy z informacją zwrotną","Krótkie quizy cyfrowe dają uczniom natychmiastową informację zwrotną, a tobie pokazują, co warto powtórzyć."],["Czytaj dane o uczeniu się","Szukaj prawidłowości w wynikach, aby zaplanować kolejną lekcję, a nie tylko wystawić ocenę."],["Sprawdzaj, zanim zaufasz","Zawsze weryfikuj wyniki AI pod kątem poprawności, sprawiedliwości i prywatności uczniów."]],
 ga_h:"Galeria",ga_e:"Wkrótce dodamy tu zdjęcia z naszych działań.",prev:"Poprzednie",next:"Następne",
-co_h:"Kontakt",co_p:"W sprawie projektu prosimy o kontakt ze szkołą koordynującą.",c_sch:"Szkoła",c_adr:"Adres",c_mail:"E-mail",c_tel:"Telefon",
+co_h:"Kontakt",co_p:"W sprawie projektu prosimy o kontakt ze szkołą koordynującą.",c_sch:"Szkoła",c_adr:"Adres",c_mail:"E-mail",c_tel:"Telefon",c_web:"Strona szkoły",
 lk_h:"Przydatne linki",l1:"Program Erasmus+",l2:"Turecka Agencja Narodowa",l3:"Platforma rezultatów projektów Erasmus+",l4:"Europejska Platforma Edukacji Szkolnej",
 disc:"Sfinansowane ze środków UE. Wyrażone poglądy i opinie są jedynie opiniami autora lub autorów i niekoniecznie odzwierciedlają poglądy i opinie Unii Europejskiej lub Tureckiej Agencji Narodowej. Unia Europejska ani podmiot udzielający wsparcia nie mogą ponosić za nie odpowiedzialności.",
 foot:"© 2026 Partnerstwo projektu SMART-AI4Assessment."},
 
-mk:{n_about:"Проект",n_partners:"Партнери",n_act:"Активности",n_news:"Вести",n_res:"Резултати",n_gal:"Галерија",n_contact:"Контакт",lang:"Јазик",
+mk:{slogan:"ВИ за праведно оценување, подобро учење и посилна иднина",n_about:"Проект",n_partners:"Партнери",n_act:"Активности",n_news:"Вести",n_res:"Резултати",n_gal:"Галерија",n_contact:"Контакт",lang:"Јазик",
 kick:"Еразмус+ KA210-SCH · Партнерство од мал обем во училишното образование",title:"Од оценување кон учење",sub:"Трансформација на оценувањето поддржана од вештачка интелигенција во училишното образование",
 lead:"Четири училишта и организации од Турција, Шпанија, Полска и Северна Македонија работат заедно за да им помогнат на наставниците да ја користат вештачката интелигенција за поправедно, побрзо и позначајно оценување.",
 b_about:"Откријте го проектот",b_res:"Погледнете ги резултатите",f_prog:"Програма",f_num:"Број на проект",f_coord:"Координатор",f_cty:"Партнерски земји",
@@ -474,13 +476,13 @@ obj_h:"Цели",obj:["Зајакнување на вештините на на�
 tg_h:"За кого е наменет",tg:["Наставници и раководители на училишта","Ученици од партнерските училишта","Семејства и пошироката образовна заедница"],
 pa_h:"Партнерство",pa_p:"Четири организации, четири земји, една заедничка цел.",r_co:"Координатор",r_pa:"Партнер",tba_n:"Името ќе биде објавено наскоро",
 ac_h:"Активности и мобилности",ac_p:"Нашето патување од планирање до споделување на резултатите.",s_done:"Реализирано",s_plan:"Планирано",tba_d:"Датумите ќе бидат објавени",
-acts:[["Активност за учење, настава и обука во Сарагоса","Наставниците од партнерските училишта се сретнаа во Сарагоса, како гости на EuroCooperalia, за да споделат практики на оценување и да истражат алатки со ВИ на работилници."],["Мобилност во Полска","Следење на часови и заедничка работа на задачи за оценување поддржани од ВИ."],["Мобилност во Северна Македонија","Испробување алатки за повратна информација и собирање примери на добри практики."],["Завршна средба и дисеминација во Агри","Презентирање на прирачникот за наставници и резултатите од проектот пред локалната и европската образовна заедница."]],
+acts:[["Активност за учење, настава и обука во Сарагоса","Наставниците од партнерските училишта се сретнаа во Сарагоса, како гости на EuroCooperalia, за да споделат практики на оценување и да истражат алатки со ВИ на работилници."],["Мобилност во Шчечин, Полска","Следење на часови и заедничка работа на задачи за оценување поддржани од ВИ."],["Мобилност во Скопје","Испробување алатки за повратна информација и собирање примери на добри практики."]],
 nw_h:"Вести",news:[["Декември 2026","Партнерите се сретнаа во Сарагоса","Наставници од партнерските училишта се сретнаа во Сарагоса од 30 ноември до 4 декември 2026 година на првата мобилност и партнерска работилница на проектот."],["Ноември 2026","Прирачникот за наставници е во подготовка","Започна работата на Прирачникот за оценување поддржано од ВИ, практичен водич за наставниците."]],
 rs_h:"Резултати и ресурси",res:[["Прирачник за оценување поддржано од ВИ","Практичен прирачник на англиски јазик за наставниците за употреба на ВИ во оценувањето."],["Презентација на проектот","Презентацијата претставена на партнерската средба во Сарагоса."],["Извештаи од активностите","Кратки извештаи и фотографии од секоја мобилност."]],
 dl:"Преземи",soon:"Наскоро",prep:"Во подготовка",
 tb_h:"Алатник за наставници",tools:[["Рубрики со ВИ","Подгответе нацрт-рубрика со асистент со ВИ, а потоа прилагодете ги критериумите за вашиот клас."],["Квизови за брза повратна информација","Кратките дигитални квизови им даваат на учениците веднаш повратна информација, а вам ви покажуваат што треба повторно да се објасни."],["Читајте ги податоците за учењето","Барајте обрасци во резултатите за да го планирате следниот час, а не само за да дадете оценка."],["Проверете пред да верувате","Секогаш проверувајте го она што го дава ВИ од аспект на точност, праведност и приватност на учениците."]],
 ga_h:"Галерија",ga_e:"Наскоро тука ќе додадеме фотографии од нашите активности.",prev:"Претходна",next:"Следна",
-co_h:"Контакт",co_p:"За прашања во врска со проектот, обратете се до училиштето-координатор.",c_sch:"Училиште",c_adr:"Адреса",c_mail:"Е-пошта",c_tel:"Телефон",
+co_h:"Контакт",co_p:"За прашања во врска со проектот, обратете се до училиштето-координатор.",c_sch:"Училиште",c_adr:"Адреса",c_mail:"Е-пошта",c_tel:"Телефон",c_web:"Веб-страница на училиштето",
 lk_h:"Корисни врски",l1:"Програмата Еразмус+",l2:"Турска национална агенција",l3:"Платформа за резултати од проекти Еразмус+",l4:"Европска платформа за училишно образование",
 disc:"Финансирано од Европската Унија. Изнесените ставови и мислења се само на авторот/авторите и не ги одразуваат нужно ставовите на Европската Унија или на Турската национална агенција. Ниту Европската Унија ниту давателот на грантот не можат да се сметаат за одговорни за нив.",
 foot:"© 2026 Партнерство на проектот SMART-AI4Assessment."}
@@ -548,6 +550,7 @@ function render(){
   const rows = [[t("c_sch"), "Akşemsettin Ortaokulu"], [t("c_adr"), CONFIG.address]];
   if (CONFIG.email) rows.push([t("c_mail"), `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`, 1]);
   if (CONFIG.phone) rows.push([t("c_tel"), CONFIG.phone]);
+  if (CONFIG.website) rows.push([t("c_web"), `<a href="${esc(CONFIG.website)}" target="_blank" rel="noopener">${esc(CONFIG.website.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>`, 1]);
   $("cdl").innerHTML = rows.map(r => `<dt>${esc(r[0])}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd>`).join("");
   $("lk").innerHTML = LINKS.map(([u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t(k))}</a></li>`).join("");
 }
