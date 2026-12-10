@@ -278,8 +278,9 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 
 <style>
 .gl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:8px}
-.gl figure{flex:0 0 min(82%,380px);margin:0;scroll-snap-align:start}
-.gl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.gl figure{flex:0 0 min(86%,460px);margin:0;scroll-snap-align:start}
+.gl img,.gl video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#0b1a44}
+.gl a{display:block;border-radius:14px}
 .gl figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 .gnav{display:flex;gap:8px;margin-top:12px}
 .gnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
@@ -289,6 +290,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <section class="band alt" id="gallery">
   <div class="wrap">
     <h2 data-i="ga_h">Gallery</h2>
+    <p class="lead" data-i="ga_p"></p>
     <div id="gal"></div>
   </div>
 </section>
@@ -383,10 +385,18 @@ const CONFIG = {
     { done: false, date: { en:"October 2027", tr:"Ekim 2027", es:"Octubre de 2027", pl:"Październik 2027", mk:"Октомври 2027" } }
   ],
   // Haber fotoğrafları (isteğe bağlı): news ile aynı sırada, örn. "images/zaragoza.jpg"
-  newsImages: ["", ""],
+  newsImages: ["images/zaragoza/zaragoza-03.jpg", ""],
   // Galeri: "images" klasörüne fotoğraf koyup buraya ekleyin
   gallery: [
-    // { src: "images/zaragoza-1.jpg", caption: "Zaragoza, 2026" },
+    { video:true, poster:"images/zaragoza/video-poster.jpg", src:"images/zaragoza/zaragoza-workshop.mp4", cap:{"en": "Video: workshop session on EU values and objectives", "tr": "Video: AB değerleri ve hedefleri üzerine çalıştay oturumu", "es": "Vídeo: sesión del taller sobre los valores y objetivos de la UE", "pl": "Wideo: sesja warsztatowa o wartościach i celach UE", "mk": "Видео: работилница за вредностите и целите на ЕУ"} },
+    { src:"images/zaragoza/zaragoza-03.jpg", cap:{"en": "Workshop participants exploring AI-supported activities", "tr": "Çalıştay katılımcıları yapay zekâ destekli etkinlikleri inceliyor", "es": "Participantes del taller explorando actividades apoyadas por IA", "pl": "Uczestnicy warsztatów poznają działania wspierane przez AI", "mk": "Учесниците на работилницата истражуваат активности поддржани од ВИ"} },
+    { src:"images/zaragoza/zaragoza-01.jpg", cap:{"en": "SENSE (Szczecin) presents its school and approach", "tr": "SENSE (Szczecin) okulunu ve yaklaşımını tanıtıyor", "es": "SENSE (Szczecin) presenta su centro y su enfoque", "pl": "SENSE (Szczecin) przedstawia swoją szkołę i podejście", "mk": "SENSE (Шчечин) го претставува своето училиште и пристап"} },
+    { src:"images/zaragoza/zaragoza-02.jpg", cap:{"en": "Hands-on session: generating quizzes with AI", "tr": "Uygulamalı oturum: yapay zekâ ile test oluşturma", "es": "Sesión práctica: crear cuestionarios con IA", "pl": "Zajęcia praktyczne: tworzenie quizów z AI", "mk": "Практична сесија: креирање квизови со ВИ"} },
+    { src:"images/zaragoza/zaragoza-05.jpg", cap:{"en": "A gamified quiz in action", "tr": "Oyunlaştırılmış bir test uygulamada", "es": "Un cuestionario gamificado en acción", "pl": "Quiz z grywalizacją w praktyce", "mk": "Гејмифициран квиз во акција"} },
+    { src:"images/zaragoza/zaragoza-04.jpg", cap:{"en": "Classroom examples: pupils' work on an interactive display", "tr": "Sınıftan örnekler: etkileşimli ekranda öğrenci çalışmaları", "es": "Ejemplos del aula: trabajos del alumnado en una pantalla interactiva", "pl": "Przykłady z klasy: prace uczniów na monitorze interaktywnym", "mk": "Примери од училницата: трудови на ученици на интерактивен екран"} },
+    { src:"images/zaragoza/zaragoza-06.jpg", cap:{"en": "Akşemsettin Ortaokulu presents its early trial of AI-supported marking", "tr": "Akşemsettin Ortaokulu yapay zekâ destekli puanlama ön denemesini sunuyor", "es": "Akşemsettin Ortaokulu presenta su primera prueba de corrección apoyada por IA", "pl": "Akşemsettin Ortaokulu prezentuje pierwszą próbę oceniania wspieranego przez AI", "mk": "Akşemsettin Ortaokulu го претставува првото испробување на оценување поддржано од ВИ"} },
+    { src:"images/zaragoza/zaragoza-07.jpg", cap:{"en": "Same answer, two views: comparing teacher and AI scoring", "tr": "Aynı cevap, iki bakış: öğretmen ve yapay zekâ puanlamasının karşılaştırılması", "es": "La misma respuesta, dos miradas: la nota del docente frente a la de la IA", "pl": "Ta sama odpowiedź, dwa spojrzenia: ocena nauczyciela i ocena AI", "mk": "Ист одговор, два погледа: оценката од наставникот и од ВИ"} },
+    { src:"images/zaragoza/zaragoza-08.jpg", cap:{"en": "Introducing Ağrı and İshak Pasha Palace to the partners", "tr": "Ağrı'yı ve İshak Paşa Sarayı'nı ortaklara tanıtırken", "es": "Presentando Ağrı y el Palacio de İshak Pasha a los socios", "pl": "Prezentacja Ağrı i Pałacu İshaka Paszy dla partnerów", "mk": "Претставување на Агри и палатата Исхак Паша пред партнерите"} }
   ]
 };
 
@@ -405,7 +415,7 @@ const LINKS = [
 ];
 
 const T = {
-en:{docs_h:"Presentations and documents from Zaragoza",docs_p:"Materials shared by the partners at the Learning and Co-Design Activity in Zaragoza, 30 November – 4 December 2026.",docs_en:"Documents are in English.",d_open:"Open PDF",d_pg:"pages",dt_pres:"Presentation",dt_rep:"Survey report",f_dur:"Duration",f_durv:"Oct 2026 – Dec 2027",slogan:"AI for fair assessment, better learning, stronger future",n_about:"Project",n_partners:"Partners",n_act:"Activities",n_news:"News",n_res:"Results",n_gal:"Gallery",n_contact:"Contact",lang:"Language",
+en:{ga_p:"Moments from the Learning and Co-Design Activity in Zaragoza, 30 November – 4 December 2026.",docs_h:"Presentations and documents from Zaragoza",docs_p:"Materials shared by the partners at the Learning and Co-Design Activity in Zaragoza, 30 November – 4 December 2026.",docs_en:"Documents are in English.",d_open:"Open PDF",d_pg:"pages",dt_pres:"Presentation",dt_rep:"Survey report",f_dur:"Duration",f_durv:"Oct 2026 – Dec 2027",slogan:"AI for fair assessment, better learning, stronger future",n_about:"Project",n_partners:"Partners",n_act:"Activities",n_news:"News",n_res:"Results",n_gal:"Gallery",n_contact:"Contact",lang:"Language",
 kick:"Erasmus+ KA210-SCH · Small-scale partnership in school education",title:"From Assessment to Learning",sub:"AI-Powered Assessment-Evaluation Transformation in School Education",
 lead:"Four schools and organisations from Türkiye, Spain, Poland and North Macedonia work together to help teachers use artificial intelligence for fairer, faster and more meaningful assessment.",
 b_about:"Discover the project",b_res:"See our results",f_prog:"Programme",f_num:"Project number",f_coord:"Coordinator",f_cty:"Partner countries",
@@ -427,7 +437,7 @@ lk_h:"Useful links",l1:"Erasmus+ Programme",l2:"Turkish National Agency",l3:"Era
 disc:"Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Turkish National Agency. Neither the European Union nor the granting authority can be held responsible for them.",
 foot:"© 2026 SMART-AI4Assessment project partnership."},
 
-tr:{docs_h:"Zaragoza sunumları ve belgeleri",docs_p:"Zaragoza'daki Öğrenme ve Ortak Tasarım Faaliyetinde (30 Kasım – 4 Aralık 2026) ortakların paylaştığı materyaller.",docs_en:"Belgeler İngilizcedir.",d_open:"PDF'i aç",d_pg:"sayfa",dt_pres:"Sunum",dt_rep:"Anket raporu",f_dur:"Süre",f_durv:"Ekim 2026 – Aralık 2027",slogan:"Adil ölçme, daha iyi öğrenme ve daha güçlü bir gelecek için yapay zekâ",n_about:"Proje",n_partners:"Ortaklar",n_act:"Faaliyetler",n_news:"Haberler",n_res:"Çıktılar",n_gal:"Galeri",n_contact:"İletişim",lang:"Dil",
+tr:{ga_p:"Zaragoza'daki Öğrenme ve Ortak Tasarım Faaliyetinden kareler, 30 Kasım – 4 Aralık 2026.",docs_h:"Zaragoza sunumları ve belgeleri",docs_p:"Zaragoza'daki Öğrenme ve Ortak Tasarım Faaliyetinde (30 Kasım – 4 Aralık 2026) ortakların paylaştığı materyaller.",docs_en:"Belgeler İngilizcedir.",d_open:"PDF'i aç",d_pg:"sayfa",dt_pres:"Sunum",dt_rep:"Anket raporu",f_dur:"Süre",f_durv:"Ekim 2026 – Aralık 2027",slogan:"Adil ölçme, daha iyi öğrenme ve daha güçlü bir gelecek için yapay zekâ",n_about:"Proje",n_partners:"Ortaklar",n_act:"Faaliyetler",n_news:"Haberler",n_res:"Çıktılar",n_gal:"Galeri",n_contact:"İletişim",lang:"Dil",
 kick:"Erasmus+ KA210-SCH · Okul eğitiminde küçük ölçekli ortaklık",title:"Ölçmeden Öğrenmeye",sub:"Okul Eğitiminde Yapay Zekâ Destekli Ölçme-Değerlendirme Dönüşümü",
 lead:"Türkiye, İspanya, Polonya ve Kuzey Makedonya'dan dört kurum, öğretmenlerin yapay zekâyı daha adil, hızlı ve anlamlı bir ölçme-değerlendirme için kullanmasına destek olmak üzere birlikte çalışıyor.",
 b_about:"Projeyi keşfedin",b_res:"Çıktılarımızı görün",f_prog:"Program",f_num:"Proje numarası",f_coord:"Koordinatör",f_cty:"Ortak ülkeler",
@@ -449,7 +459,7 @@ lk_h:"Faydalı bağlantılar",l1:"Erasmus+ Programı",l2:"Türkiye Ulusal Ajans�
 disc:"Avrupa Birliği tarafından finanse edilmektedir. Ancak ifade edilen görüş ve düşünceler yalnızca yazar(lar)a aittir ve Avrupa Birliği'nin veya Türkiye Ulusal Ajansı'nın görüşlerini yansıtmayabilir. Avrupa Birliği veya hibe veren makam bu görüşlerden sorumlu tutulamaz.",
 foot:"© 2026 SMART-AI4Assessment proje ortaklığı."},
 
-es:{docs_h:"Presentaciones y documentos de Zaragoza",docs_p:"Materiales compartidos por los socios en la Actividad de Aprendizaje y Codiseño de Zaragoza, del 30 de noviembre al 4 de diciembre de 2026.",docs_en:"Los documentos están en inglés.",d_open:"Abrir PDF",d_pg:"páginas",dt_pres:"Presentación",dt_rep:"Informe de encuesta",f_dur:"Duración",f_durv:"oct 2026 – dic 2027",slogan:"IA para una evaluación justa, un mejor aprendizaje y un futuro más sólido",n_about:"Proyecto",n_partners:"Socios",n_act:"Actividades",n_news:"Noticias",n_res:"Resultados",n_gal:"Galería",n_contact:"Contacto",lang:"Idioma",
+es:{ga_p:"Momentos de la Actividad de Aprendizaje y Codiseño en Zaragoza, del 30 de noviembre al 4 de diciembre de 2026.",docs_h:"Presentaciones y documentos de Zaragoza",docs_p:"Materiales compartidos por los socios en la Actividad de Aprendizaje y Codiseño de Zaragoza, del 30 de noviembre al 4 de diciembre de 2026.",docs_en:"Los documentos están en inglés.",d_open:"Abrir PDF",d_pg:"páginas",dt_pres:"Presentación",dt_rep:"Informe de encuesta",f_dur:"Duración",f_durv:"oct 2026 – dic 2027",slogan:"IA para una evaluación justa, un mejor aprendizaje y un futuro más sólido",n_about:"Proyecto",n_partners:"Socios",n_act:"Actividades",n_news:"Noticias",n_res:"Resultados",n_gal:"Galería",n_contact:"Contacto",lang:"Idioma",
 kick:"Erasmus+ KA210-SCH · Asociación a pequeña escala en educación escolar",title:"De la evaluación al aprendizaje",sub:"Transformación de la evaluación impulsada por la IA en la educación escolar",
 lead:"Cuatro centros y organizaciones de Turquía, España, Polonia y Macedonia del Norte trabajan juntos para ayudar al profesorado a usar la inteligencia artificial en una evaluación más justa, rápida y significativa.",
 b_about:"Descubre el proyecto",b_res:"Ver nuestros resultados",f_prog:"Programa",f_num:"Número de proyecto",f_coord:"Coordinador",f_cty:"Países socios",
@@ -471,7 +481,7 @@ lk_h:"Enlaces útiles",l1:"Programa Erasmus+",l2:"Agencia Nacional de Turquía",
 disc:"Financiado por la Unión Europea. No obstante, los puntos de vista y opiniones expresados son únicamente los del autor o autores y no reflejan necesariamente los de la Unión Europea ni los de la Agencia Nacional de Turquía. Ni la Unión Europea ni la autoridad otorgante pueden ser consideradas responsables de ellos.",
 foot:"© 2026 Asociación del proyecto SMART-AI4Assessment."},
 
-pl:{docs_h:"Prezentacje i dokumenty z Saragossy",docs_p:"Materiały przedstawione przez partnerów podczas działania edukacyjnego i współprojektowania w Saragossie, 30 listopada – 4 grudnia 2026 r.",docs_en:"Dokumenty są w języku angielskim.",d_open:"Otwórz PDF",d_pg:"stron",dt_pres:"Prezentacja",dt_rep:"Raport z ankiety",f_dur:"Czas trwania",f_durv:"paź 2026 – gru 2027",slogan:"AI dla sprawiedliwego oceniania, lepszego uczenia się i silniejszej przyszłości",n_about:"Projekt",n_partners:"Partnerzy",n_act:"Działania",n_news:"Aktualności",n_res:"Rezultaty",n_gal:"Galeria",n_contact:"Kontakt",lang:"Język",
+pl:{ga_p:"Chwile z działania edukacyjnego i współprojektowania w Saragossie, 30 listopada – 4 grudnia 2026 r.",docs_h:"Prezentacje i dokumenty z Saragossy",docs_p:"Materiały przedstawione przez partnerów podczas działania edukacyjnego i współprojektowania w Saragossie, 30 listopada – 4 grudnia 2026 r.",docs_en:"Dokumenty są w języku angielskim.",d_open:"Otwórz PDF",d_pg:"stron",dt_pres:"Prezentacja",dt_rep:"Raport z ankiety",f_dur:"Czas trwania",f_durv:"paź 2026 – gru 2027",slogan:"AI dla sprawiedliwego oceniania, lepszego uczenia się i silniejszej przyszłości",n_about:"Projekt",n_partners:"Partnerzy",n_act:"Działania",n_news:"Aktualności",n_res:"Rezultaty",n_gal:"Galeria",n_contact:"Kontakt",lang:"Język",
 kick:"Erasmus+ KA210-SCH · Partnerstwo na małą skalę w edukacji szkolnej",title:"Od oceniania do uczenia się",sub:"Transformacja oceniania wspierana przez sztuczną inteligencję w edukacji szkolnej",
 lead:"Cztery szkoły i organizacje z Turcji, Hiszpanii, Polski i Macedonii Północnej współpracują, aby pomóc nauczycielom wykorzystywać sztuczną inteligencję do sprawiedliwszego, szybszego i bardziej wartościowego oceniania.",
 b_about:"Poznaj projekt",b_res:"Zobacz rezultaty",f_prog:"Program",f_num:"Numer projektu",f_coord:"Koordynator",f_cty:"Kraje partnerskie",
@@ -493,7 +503,7 @@ lk_h:"Przydatne linki",l1:"Program Erasmus+",l2:"Turecka Agencja Narodowa",l3:"P
 disc:"Sfinansowane ze środków UE. Wyrażone poglądy i opinie są jedynie opiniami autora lub autorów i niekoniecznie odzwierciedlają poglądy i opinie Unii Europejskiej lub Tureckiej Agencji Narodowej. Unia Europejska ani podmiot udzielający wsparcia nie mogą ponosić za nie odpowiedzialności.",
 foot:"© 2026 Partnerstwo projektu SMART-AI4Assessment."},
 
-mk:{docs_h:"Презентации и документи од Сарагоса",docs_p:"Материјали што партнерите ги споделија на активноста за учење и заедничко дизајнирање во Сарагоса, 30 ноември – 4 декември 2026 година.",docs_en:"Документите се на англиски јазик.",d_open:"Отвори PDF",d_pg:"страници",dt_pres:"Презентација",dt_rep:"Извештај од анкета",f_dur:"Времетраење",f_durv:"окт. 2026 – дек. 2027",slogan:"ВИ за праведно оценување, подобро учење и посилна иднина",n_about:"Проект",n_partners:"Партнери",n_act:"Активности",n_news:"Вести",n_res:"Резултати",n_gal:"Галерија",n_contact:"Контакт",lang:"Јазик",
+mk:{ga_p:"Моменти од активноста за учење и заедничко дизајнирање во Сарагоса, 30 ноември – 4 декември 2026 година.",docs_h:"Презентации и документи од Сарагоса",docs_p:"Материјали што партнерите ги споделија на активноста за учење и заедничко дизајнирање во Сарагоса, 30 ноември – 4 декември 2026 година.",docs_en:"Документите се на англиски јазик.",d_open:"Отвори PDF",d_pg:"страници",dt_pres:"Презентација",dt_rep:"Извештај од анкета",f_dur:"Времетраење",f_durv:"окт. 2026 – дек. 2027",slogan:"ВИ за праведно оценување, подобро учење и посилна иднина",n_about:"Проект",n_partners:"Партнери",n_act:"Активности",n_news:"Вести",n_res:"Резултати",n_gal:"Галерија",n_contact:"Контакт",lang:"Јазик",
 kick:"Еразмус+ KA210-SCH · Партнерство од мал обем во училишното образование",title:"Од оценување кон учење",sub:"Трансформација на оценувањето поддржана од вештачка интелигенција во училишното образование",
 lead:"Четири училишта и организации од Турција, Шпанија, Полска и Северна Македонија работат заедно за да им помогнат на наставниците да ја користат вештачката интелигенција за поправедно, побрзо и позначајно оценување.",
 b_about:"Откријте го проектот",b_res:"Погледнете ги резултатите",f_prog:"Програма",f_num:"Број на проект",f_coord:"Координатор",f_cty:"Партнерски земји",
@@ -572,13 +582,11 @@ function render(){
   $("tb").innerHTML = t("tools").map((x, i) => `<div><span>${i + 1}</span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join("");
 
   if (CONFIG.gallery.length) {
-    $("gal").innerHTML = `<div class="gl" id="gl">${CONFIG.gallery.map(g => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption || "")}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}</div>
+    const cap = g => (g.cap && (g.cap[L] || g.cap.en)) || "";
+    $("gal").innerHTML = `<div class="gl" id="gl">${CONFIG.gallery.map(g => g.video
+      ? `<figure><video src="${esc(g.src)}" poster="${esc(g.poster || "")}" controls playsinline preload="none"></video><figcaption>${esc(cap(g))}</figcaption></figure>`
+      : `<figure><a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(cap(g))}" loading="lazy"></a><figcaption>${esc(cap(g))}</figcaption></figure>`).join("")}</div>
       <div class="gnav"><button type="button" id="gp" aria-label="${esc(t("prev"))}">‹</button><button type="button" id="gn" aria-label="${esc(t("next"))}">›</button></div>`;
-    const gl = $("gl"), step = d => gl.scrollBy({ left: d * gl.clientWidth * .8, behavior: "smooth" });
-    $("gp").onclick = () => step(-1); $("gn").onclick = () => step(1);
-    gl.tabIndex = 0; gl.onkeydown = e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); };
-  } else {
-    $("gal").innerHTML = `<div class="empty"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="28" r="5" fill="#ffcc00"/><path d="M10 48l14-12 9 8 8-6 13 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>${esc(t("ga_e"))}</div>`;
   }
 
   const rows = [[t("c_sch"), "Akşemsettin Ortaokulu"], [t("c_adr"), CONFIG.address]];
